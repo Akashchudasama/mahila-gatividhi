@@ -471,6 +471,62 @@
       { id: 'pr-45', region: 'Paschim Kshetra', name: 'Goa Prant', pramukh: 'Dr. Smita Nadkarni', upPramukh: 'Smt. Vandana Kamat', active: true, mandals: 21 }
     ];
 
+    const PRANT_HI_MAP = {
+      'pr-1': { region: 'दक्षिण मध्य क्षेत्र', name: 'आंध्र प्रांत', pramukh: 'डॉ. पद्मजा राव', upPramukh: 'डॉ. कविता देवी' },
+      'pr-2': { region: 'पूर्वी उ.प्र. क्षेत्र', name: 'अवध प्रांत', pramukh: 'डॉ. सीमा श्रीवास्तव', upPramukh: 'डॉ. रितु वर्मा' },
+      'pr-3': { region: 'पश्चिम उ.प्र. क्षेत्र', name: 'ब्रज प्रांत', pramukh: 'प्रो. सुनीता शर्मा', upPramukh: 'डॉ. नीतू गोयल' },
+      'pr-4': { region: 'मध्य क्षेत्र', name: 'छत्तीसगढ़ प्रांत', pramukh: 'डॉ. अंजलि तिवारी', upPramukh: 'डॉ. माधुरी साहू' },
+      'pr-5': { region: 'असम क्षेत्र', name: 'दक्षिण असम प्रांत', pramukh: 'डॉ. बर्णाली चौधरी', upPramukh: 'श्रीमती लिपिका दास' },
+      'pr-6': { region: 'पूर्व क्षेत्र', name: 'दक्षिण बंग प्रांत', pramukh: 'प्रो. नंदिनी चटर्जी', upPramukh: 'डॉ. मौमिता सेन' },
+      'pr-7': { region: 'उत्तर पूर्व क्षेत्र', name: 'दक्षिण बिहार प्रांत', pramukh: 'डॉ. रश्मि सिन्हा', upPramukh: 'डॉ. अर्चना झा' },
+      'pr-8': { region: 'दक्षिण मध्य क्षेत्र', name: 'दक्षिण कर्नाटक प्रांत', pramukh: 'डॉ. गायत्री कुलकर्णी', upPramukh: 'डॉ. शोभा हेगड़े' },
+      'pr-9': { region: 'दक्षिण क्षेत्र', name: 'दक्षिण तमिलनाडु प्रांत', pramukh: 'डॉ. मीनाक्षी सुंदरम', upPramukh: 'डॉ. प्रिया नारायणन' },
+      'pr-10': { region: 'उत्तर क्षेत्र', name: 'दिल्ली प्रांत', pramukh: 'प्रो. वंदना मिश्रा', upPramukh: 'डॉ. निधि गुप्ता' },
+      'pr-11': { region: 'पश्चिम क्षेत्र', name: 'देवगिरी प्रांत', pramukh: 'डॉ. वैशाली कुलकर्णी', upPramukh: 'डॉ. स्नेहल जोशी' },
+      'pr-12': { region: 'पूर्वी उ.प्र. क्षेत्र', name: 'गोरक्ष प्रांत', pramukh: 'डॉ. मंजू त्रिपाठी', upPramukh: 'डॉ. पूनम पांडेय' },
+      'pr-13': { region: 'पश्चिम क्षेत्र', name: 'गुजरात प्रांत', pramukh: 'प्रो. अमी उपाध्याय', upPramukh: 'डॉ. भावना पटेल' },
+      'pr-14': { region: 'उत्तर क्षेत्र', name: 'हरियाणा प्रांत', pramukh: 'डॉ. सुमन यादव', upPramukh: 'डॉ. रेणु सांगवान' },
+      'pr-15': { region: 'उत्तर क्षेत्र', name: 'हिमाचल प्रांत', pramukh: 'डॉ. कल्पना ठाकुर', upPramukh: 'डॉ. रीना शर्मा' },
+      'pr-16': { region: 'उत्तर क्षेत्र', name: 'जम्मू कश्मीर प्रांत', pramukh: 'डॉ. मोनिका जम्वाल', upPramukh: 'डॉ. प्रिया रैना' },
+      'pr-17': { region: 'पूर्व क्षेत्र', name: 'झारखंड प्रांत', pramukh: 'डॉ. सविता कुमारी', upPramukh: 'डॉ. अनिता उरांव' },
+      'pr-18': { region: 'राजस्थान क्षेत्र', name: 'जयपुर प्रांत', pramukh: 'प्रो. रजनी शर्मा', upPramukh: 'डॉ. नीलम राठौड़' },
+      'pr-19': { region: 'राजस्थान क्षेत्र', name: 'जोधपुर प्रांत', pramukh: 'डॉ. किरण बिश्नोई', upPramukh: 'डॉ. सुनीता चौहान' },
+      'pr-20': { region: 'पूर्वी उ.प्र. क्षेत्र', name: 'काशी प्रांत', pramukh: 'प्रो. मधु दुबे', upPramukh: 'डॉ. स्वाति उपाध्याय' },
+      'pr-21': { region: 'पूर्वी उ.प्र. क्षेत्र', name: 'कानपुर प्रांत', pramukh: 'डॉ. अलका दीक्षित', upPramukh: 'डॉ. प्रज्ञा शुक्ला' },
+      'pr-22': { region: 'दक्षिण क्षेत्र', name: 'केरल प्रांत', pramukh: 'डॉ. श्रीदेवी मेनन', upPramukh: 'डॉ. अनीता नायर' },
+      'pr-23': { region: 'पश्चिम क्षेत्र', name: 'कोंकण प्रांत', pramukh: 'डॉ. मेधा गोखले', upPramukh: 'प्रो. स्वाति चितले' },
+      'pr-24': { region: 'मध्य क्षेत्र', name: 'मध्य भारत प्रांत', pramukh: 'डॉ. सपना जोशी', upPramukh: 'डॉ. रुचि चतुर्वेदी' },
+      'pr-25': { region: 'मध्य क्षेत्र', name: 'महाकौशल प्रांत', pramukh: 'डॉ. वंदना तिवारी', upPramukh: 'डॉ. रश्मि दुबे' },
+      'pr-26': { region: 'मध्य क्षेत्र', name: 'मालवा प्रांत', pramukh: 'डॉ. रेखा शर्मा', upPramukh: 'डॉ. पूजा अग्रवाल' },
+      'pr-27': { region: 'पश्चिम उ.प्र. क्षेत्र', name: 'मेरठ प्रांत', pramukh: 'डॉ. अर्चना त्यागी', upPramukh: 'डॉ. स्वाति त्यागी' },
+      'pr-28': { region: 'पूर्व क्षेत्र', name: 'ओडिशा पूर्व प्रांत', pramukh: 'डॉ. लोपामुद्रा मोहंती', upPramukh: 'डॉ. शुभश्री दास' },
+      'pr-29': { region: 'पूर्व क्षेत्र', name: 'ओडिशा पश्चिम प्रांत', pramukh: 'डॉ. संघमित्रा पांडा', upPramukh: 'डॉ. नमिता रथ' },
+      'pr-30': { region: 'पश्चिम क्षेत्र', name: 'पश्चिम महाराष्ट्र प्रांत', pramukh: 'डॉ. पल्लवी देशमुख', upPramukh: 'प्रो. माधुरी पटवर्धन' },
+      'pr-31': { region: 'उत्तर क्षेत्र', name: 'पंजाब प्रांत', pramukh: 'डॉ. हरप्रीत कौर', upPramukh: 'डॉ. जसलीन गिल' },
+      'pr-32': { region: 'पश्चिम क्षेत्र', name: 'सौराष्ट्र प्रांत', pramukh: 'डॉ. हेमाक्षी दवे', upPramukh: 'डॉ. जिज्ञा त्रिवेदी' },
+      'pr-33': { region: 'दक्षिण मध्य क्षेत्र', name: 'तेलंगाना प्रांत', pramukh: 'डॉ. भारती देवी', upPramukh: 'डॉ. माधवी लता' },
+      'pr-34': { region: 'दक्षिण मध्य क्षेत्र', name: 'उत्तर कर्नाटक प्रांत', pramukh: 'डॉ. शैलजा पाटिल', upPramukh: 'डॉ. दीपा हिरेमठ' },
+      'pr-35': { region: 'दक्षिण क्षेत्र', name: 'उत्तर तमिलनाडु प्रांत', pramukh: 'डॉ. रेवती कृष्णन', upPramukh: 'डॉ. कविता सुब्रमण्यन' },
+      'pr-36': { region: 'उत्तर पूर्व क्षेत्र', name: 'उत्तर बिहार प्रांत', pramukh: 'डॉ. पूनम ठाकुर', upPramukh: 'डॉ. निभा सिंह' },
+      'pr-37': { region: 'पश्चिम उ.प्र. क्षेत्र', name: 'उत्तराखंड प्रांत', pramukh: 'डॉ. ममता नौटियाल', upPramukh: 'डॉ. गरिमा जोशी' },
+      'pr-38': { region: 'पश्चिम क्षेत्र', name: 'विदर्भ प्रांत', pramukh: 'डॉ. सुजाता देशपांडे', upPramukh: 'डॉ. शिल्पा केलकर' },
+      'pr-39': { region: 'असम क्षेत्र', name: 'उत्तर असम प्रांत', pramukh: 'डॉ. अनन्या बरुआ', upPramukh: 'श्रीमती प्रतिभा कलिता' },
+      'pr-40': { region: 'पूर्व क्षेत्र', name: 'उत्तर बंग प्रांत', pramukh: 'डॉ. देबजानी रॉय', upPramukh: 'श्रीमती रूपा चक्रवर्ती' },
+      'pr-41': { region: 'राजस्थान क्षेत्र', name: 'चित्तौड़ प्रांत', pramukh: 'डॉ. मंजू राठौड़', upPramukh: 'डॉ. रेखा मीणा' },
+      'pr-42': { region: 'असम क्षेत्र', name: 'अरुणाचल प्रांत', pramukh: 'श्रीमती याबिन तादो', upPramukh: 'श्रीमती न्याबी एते' },
+      'pr-43': { region: 'असम क्षेत्र', name: 'मणिपुर प्रांत', pramukh: 'डॉ. इबेमहाल देवी', upPramukh: 'श्रीमती थोइबी देवी' },
+      'pr-44': { region: 'असम क्षेत्र', name: 'त्रिपुरा प्रांत', pramukh: 'डॉ. अपर्णा देवनाथ', upPramukh: 'श्रीमती मालती दास' },
+      'pr-45': { region: 'पश्चिम क्षेत्र', name: 'गोवा प्रांत', pramukh: 'डॉ. स्मिता नाडकर्णी', upPramukh: 'श्रीमती वंदना कामत' }
+    };
+
+    function getPrantField(p, field) {
+      if (currentLang === 'hi') {
+        if (p[`${field}_hi`]) return p[`${field}_hi`];
+        if (PRANT_HI_MAP[p.id] && PRANT_HI_MAP[p.id][field]) return PRANT_HI_MAP[p.id][field];
+      }
+      return p[field] || '';
+    }
+
     const DEFAULT_STATE = {
       customLogoUrl: '',
       pranths: DEFAULT_PRANTS,
@@ -480,112 +536,13 @@
           name: 'Prof. Dr. Ami Upadhyay',
           name_hi: 'प्रो. डॉ. अमी उपाध्याय',
           name_gu: 'પ્રો. ડૉ. અમી ઉપાધ્યાય',
-          designation: 'Akhil Bharatiya Toli',
-          designation_hi: 'अखिल भारतीय टोली',
-          designation_gu: 'અખિલ ભારતીય ટોળી',
-          shortRole: 'Akhil Bharatiya Toli',
-          shortRole_hi: 'अखिल भारतीय टोली',
-          shortRole_gu: 'અખિલ ભારતીય ટોળી',
-          region: 'Daitva',
-          region_hi: 'दायित्व',
-          region_gu: 'દાયિત્વ',
-          photo: ''
-        },
-        {
-          id: 'ec-2',
-          name: 'Dr. Vibhuti Gaur',
-          name_hi: 'डॉ. विभूति गौर',
-          name_gu: 'ડૉ. વિભૂતિ ગૌર',
-          designation: 'Akhil Bharatiya Toli',
-          designation_hi: 'अखिल भारतीय टोली',
-          designation_gu: 'અખિલ ભારતીય ટોળી',
-          shortRole: 'Akhil Bharatiya Toli',
-          shortRole_hi: 'अखिल भारतीय टोली',
-          shortRole_gu: 'અખિલ ભારતીય ટોળી',
-          region: 'Daitva',
-          region_hi: 'दायित्व',
-          region_gu: 'દાયિત્વ',
-          photo: ''
-        },
-        {
-          id: 'ec-3',
-          name: 'Dr. Anjali Ji',
-          name_hi: 'डॉ. अंजलि जी',
-          name_gu: 'ડૉ. અંજલિ જી',
-          designation: 'Akhil Bharatiya Toli',
-          designation_hi: 'अखिल भारतीय टोली',
-          designation_gu: 'અખિલ ભારતીય ટોળી',
-          shortRole: 'Akhil Bharatiya Toli',
-          shortRole_hi: 'अखिल भारतीय टोली',
-          shortRole_gu: 'અખિલ ભારતીય ટોળી',
-          region: 'Daitva',
-          region_hi: 'दायित्व',
-          region_gu: 'દાયિત્વ',
-          photo: ''
-        },
-        {
-          id: 'ec-4',
-          name: 'Dr. Binota Ji',
-          name_hi: 'डॉ. बिनोता जी',
-          name_gu: 'ડૉ. બિનોતા જી',
-          designation: 'Akhil Bharatiya Toli',
-          designation_hi: 'अखिल भारतीय टोली',
-          designation_gu: 'અખિલ ભારતીય ટોળી',
-          shortRole: 'Akhil Bharatiya Toli',
-          shortRole_hi: 'अखिल भारतीय टोली',
-          shortRole_gu: 'અખિલ ભારતીય ટોળી',
-          region: 'Daitva',
-          region_hi: 'दायित्व',
-          region_gu: 'દાયિત્વ',
-          photo: ''
-        },
-        {
-          id: 'ec-5',
-          name: 'Dr. Parimala Kulkarni Tyagi',
-          name_hi: 'डॉ. परिमला कुलकर्णी त्यागी',
-          name_gu: 'ડૉ. પરિમલા કુલકર્ણી ત્યાગી',
-          designation: 'Akhil Bharatiya Toli',
-          designation_hi: 'अखिल भारतीय टोली',
-          designation_gu: 'અખિલ ભારતીય ટોળી',
-          shortRole: 'Akhil Bharatiya Toli',
-          shortRole_hi: 'अखिल भारतीय टोली',
-          shortRole_gu: 'અખિલ ભારતીય ટોળી',
-          region: 'Daitva',
-          region_hi: 'दायित्व',
-          region_gu: 'દાયિત્વ',
-          photo: ''
-        },
-        {
-          id: 'ec-6',
-          name: 'Dr. Poonam Singh',
-          name_hi: 'डॉ. पूनम सिंह',
-          name_gu: 'ડૉ. પૂનમ સિંહ',
-          designation: 'Akhil Bharatiya Toli',
-          designation_hi: 'अखिल भारतीय टोली',
-          designation_gu: 'અખિલ ભારતીય ટોળી',
-          shortRole: 'Akhil Bharatiya Toli',
-          shortRole_hi: 'अखिल भारतीय टोली',
-          shortRole_gu: 'અખિલ ભારતીય ટોળી',
-          region: 'Daitva',
-          region_hi: 'दायित्व',
-          region_gu: 'દાયિત્વ',
-          photo: ''
-        },
-        {
-          id: 'ec-7',
-          name: 'Dr. Chetana Ji',
-          name_hi: 'डॉ. चेतना जी',
-          name_gu: 'ડૉ. ચેતના જી',
-          designation: 'Akhil Bharatiya Toli',
-          designation_hi: 'अखिल भारतीय टोली',
-          designation_gu: 'અખિલ ભારતીય ટોળી',
-          shortRole: 'Akhil Bharatiya Toli',
-          shortRole_hi: 'अखिल भारतीय टोली',
-          shortRole_gu: 'અખિલ ભારતીય ટોળી',
-          region: 'Daitva',
-          region_hi: 'दायित्व',
-          region_gu: 'દાયિત્વ',
-          photo: ''
+          designation: 'Akhil Bharatiya Mahila Pramukh',
+          designation_hi: 'अखिल भारतीय महिला प्रमुख',
+          designation_gu: 'અખિલ ભારતીય મહિલા પ્રમુખ',
+          region: 'Akhil Bharatiya Mahila Pramukh',
+          region_hi: 'अखिल भारतीय महिला प्रमुख',
+          region_gu: 'અખિલ ભારતીય મહિલા પ્રમુખ',
+          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=Photo'
         }
       ],
       pastEvents: [
@@ -2164,9 +2121,13 @@
         const q = prantSearchQuery.toLowerCase();
         return (
           p.name.toLowerCase().includes(q) ||
+          getPrantField(p, 'name').toLowerCase().includes(q) ||
           p.region.toLowerCase().includes(q) ||
+          getPrantField(p, 'region').toLowerCase().includes(q) ||
           p.pramukh.toLowerCase().includes(q) ||
-          (p.upPramukh || '').toLowerCase().includes(q)
+          getPrantField(p, 'pramukh').toLowerCase().includes(q) ||
+          (p.upPramukh || '').toLowerCase().includes(q) ||
+          getPrantField(p, 'upPramukh').toLowerCase().includes(q)
         );
       });
 
@@ -2323,34 +2284,42 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              ${filteredPrants.map(p => `
+              ${filteredPrants.map(p => {
+                const statusLabel = p.active
+                  ? (currentLang === 'hi' ? 'सक्रिय' : currentLang === 'gu' ? 'સક્રિય' : 'Active')
+                  : (currentLang === 'hi' ? 'गठनधीन' : currentLang === 'gu' ? 'રચનાધીન' : 'Forming');
+                const pramukhLabel = currentLang === 'hi' ? 'प्रमुख' : currentLang === 'gu' ? 'પ્રમુખ' : 'Pramukh';
+                const upPramukhLabel = currentLang === 'hi' ? 'उप-प्रमुख' : currentLang === 'gu' ? 'ઉપ-પ્રમુખ' : 'Up Pramukh';
+                const mandalsLabel = currentLang === 'hi' ? 'सक्रिय मंडल' : currentLang === 'gu' ? 'સક્રિય મંડળ' : 'Active Mandals';
+                return `
                 <div class="bg-white rounded-2xl border border-orange-100 p-5 shadow-sm hover:shadow-md hover:border-saffron-300 transition flex flex-col justify-between">
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-2">
                       <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700 bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-200/70">
-                        ${escapeHtml(p.region)}
+                        ${escapeHtml(getPrantField(p, 'region'))}
                       </span>
                       <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${p.active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
                         <span class="w-1.5 h-1.5 rounded-full ${p.active ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
-                        ${p.active ? 'Active' : 'Forming'}
+                        ${statusLabel}
                       </span>
                     </div>
-                    <h3 class="font-extrabold text-navy-900 text-base mb-3">${escapeHtml(p.name)}</h3>
+                    <h3 class="font-extrabold text-navy-900 text-base mb-3">${escapeHtml(getPrantField(p, 'name'))}</h3>
                     <div class="space-y-1.5 text-xs text-gray-600 border-t border-gray-100 pt-2.5">
                       <div>
-                        <span class="font-bold text-gray-800">Pramukh:</span> ${escapeHtml(p.pramukh)}
+                        <span class="font-bold text-gray-800">${pramukhLabel}:</span> ${escapeHtml(getPrantField(p, 'pramukh'))}
                       </div>
                       <div>
-                        <span class="font-bold text-gray-800">Up Pramukh:</span> ${escapeHtml(p.upPramukh || '—')}
+                        <span class="font-bold text-gray-800">${upPramukhLabel}:</span> ${escapeHtml(getPrantField(p, 'upPramukh') || '—')}
                       </div>
                     </div>
                   </div>
                   <div class="mt-4 pt-2.5 border-t border-orange-50 flex items-center justify-between text-xs">
-                    <span class="text-gray-500 font-medium">Active Mandals</span>
+                    <span class="text-gray-500 font-medium">${mandalsLabel}</span>
                     <span class="font-extrabold text-saffron-700 bg-saffron-50 px-2.5 py-0.5 rounded-lg">${Number(p.mandals) || 0}</span>
                   </div>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         </section>
