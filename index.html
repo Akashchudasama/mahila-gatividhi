@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="hi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahila Gatividhi — Bharatiya Shikshan Mandal</title>
+  <title>महिला गतिविधि — भारतीय शिक्षण मंडल</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
@@ -33,7 +33,7 @@
             }
           },
           fontFamily: {
-            sans: ['Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', 'sans-serif'],
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
           },
         }
       }
@@ -41,7 +41,7 @@
   </script>
   <style>
     body {
-      font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
       background-color: #ffffff;
       color: #111827;
     }
@@ -96,13 +96,6 @@
       </div>
 
       <div class="flex items-center gap-3 sm:gap-4 ml-auto">
-        <!-- Trilingual Switcher -->
-        <div class="flex items-center bg-saffron-700/80 rounded-full p-0.5 border border-saffron-500/50" role="group" aria-label="Language Switcher">
-          <button onclick="setLanguage('en')" id="lang-btn-en" class="lang-btn px-2.5 py-0.5 rounded-full text-xs font-semibold transition bg-white text-saffron-700 shadow-sm">English</button>
-          <button onclick="setLanguage('hi')" id="lang-btn-hi" class="lang-btn px-2.5 py-0.5 rounded-full text-xs font-semibold transition text-white hover:bg-saffron-600">हिन्दी</button>
-          <button onclick="setLanguage('gu')" id="lang-btn-gu" class="lang-btn px-2.5 py-0.5 rounded-full text-xs font-semibold transition text-white hover:bg-saffron-600">ગુજરાતી</button>
-        </div>
-
         <!-- Admin Login / Dashboard Trigger -->
         <button id="admin-header-btn" onclick="openAdminModal()" class="flex items-center gap-1.5 bg-navy-900 hover:bg-navy-800 text-white px-3 py-1 rounded-full text-xs font-semibold transition shadow-sm">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-saffron-400"></i>
@@ -120,30 +113,26 @@
         <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 sm:gap-3.5 group shrink-0">
           <div id="header-logo-container" class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105"></div>
           <div class="leading-tight">
-            <div class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-navy-900" data-i18n="hero_title">
-              महिला गतिविधि
-            </div>
-            <div class="text-xs sm:text-sm md:text-base font-bold text-saffron-600 mt-0.5" data-i18n="hero_sub">
-              भारतीय शिक्षण मंडल
-            </div>
+            <div class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight text-navy-900" data-i18n="hero_title">महिला गतिविधि</div>
+            <div class="text-xs sm:text-sm md:text-base font-bold text-saffron-600 mt-0.5" data-i18n="hero_sub">भारतीय शिक्षण मंडल</div>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-semibold text-gray-800">
-          <a href="#home" onclick="navigateTo('home'); return false;" class="px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition" data-i18n="nav_home">Home</a>
+          <a href="#home" onclick="navigateTo('home'); return false;" class="px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition" data-i18n="nav_home">मुख्य पृष्ठ</a>
 
           <!-- 1. About Dropdown -->
           <div class="relative nav-dropdown" onmouseleave="this.classList.remove('force-closed')">
             <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition">
-              <span data-i18n="nav_about">About</span>
+              <span data-i18n="nav_about">परिचय</span>
               <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
             </button>
             <div class="nav-dropdown-menu opacity-0 invisible translate-y-1 transition-all duration-200 absolute left-0 top-full pt-1 w-64 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-orange-100 py-2">
-                <a href="#about-intro" onclick="navigateFromDropdown(this, 'about-intro'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_about_intro">Ideological Background</a>
-                <a href="#about-objectives" onclick="navigateFromDropdown(this, 'about-objectives'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_about_objectives">Objectives and Goals</a>
-                <a href="#about-officers" onclick="navigateFromDropdown(this, 'about-officers'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_about_officers">Officers of Mahila Gatividhi</a>
+                <a href="#about-intro" onclick="navigateFromDropdown(this, 'about-intro'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_about_intro">वैचारिक पृष्ठभूमि</a>
+                <a href="#about-objectives" onclick="navigateFromDropdown(this, 'about-objectives'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_about_objectives">उद्देश्य एवं लक्ष्य</a>
+                <a href="#about-officers" onclick="navigateFromDropdown(this, 'about-officers'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_about_officers">अखिल भारतीय टोली</a>
               </div>
             </div>
           </div>
@@ -151,7 +140,7 @@
           <!-- 2. Worldview / Major Projects Dropdown -->
           <div class="relative nav-dropdown" onmouseleave="this.classList.remove('force-closed')">
             <button onclick="navigateTo('worldview-concepts')" class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition">
-              <span data-i18n="nav_worldview">Major Projects</span>
+              <span data-i18n="nav_worldview">प्रमुख परियोजनाएँ</span>
               <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
             </button>
             <div class="nav-dropdown-menu opacity-0 invisible translate-y-1 transition-all duration-200 absolute left-0 top-full pt-1 w-80 z-50">
@@ -164,16 +153,16 @@
           <!-- 3. Organization Dropdown -->
           <div class="relative nav-dropdown" onmouseleave="this.classList.remove('force-closed')">
             <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition">
-              <span data-i18n="nav_org">Organization</span>
+              <span data-i18n="nav_org">संगठन</span>
               <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
             </button>
             <div class="nav-dropdown-menu opacity-0 invisible translate-y-1 transition-all duration-200 absolute left-0 top-full pt-1 w-72 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-orange-100 py-2">
-                <a href="#org-structure" onclick="navigateFromDropdown(this, 'org-structure'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_org_structure">Structure & Expansion</a>
-                <a href="#org-responsibilities" onclick="navigateFromDropdown(this, 'org-responsibilities'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_org_resp">Responsibilities</a>
-                <a href="#org-special" onclick="navigateFromDropdown(this, 'org-special'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_org_special">Special Initiatives</a>
-                <a href="#org-min-annual" onclick="navigateFromDropdown(this, 'org-min-annual'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_org_min_annual">Minimum Annual Tasks</a>
-                <a href="#about-framework" onclick="navigateFromDropdown(this, 'about-framework'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_about_framework">Classification</a>
+                <a href="#org-structure" onclick="navigateFromDropdown(this, 'org-structure'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_org_structure">संरचना एवं विस्तार चरण</a>
+                <a href="#org-responsibilities" onclick="navigateFromDropdown(this, 'org-responsibilities'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_org_resp">प्रमुख एवं सह-प्रमुख के दायित्व</a>
+                <a href="#org-special" onclick="navigateFromDropdown(this, 'org-special'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_org_special">विशेष कार्य</a>
+                <a href="#org-min-annual" onclick="navigateFromDropdown(this, 'org-min-annual'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_org_min_annual">न्यूनतम वार्षिक कार्य</a>
+                <a href="#about-framework" onclick="navigateFromDropdown(this, 'about-framework'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_about_framework">प्रांत वर्गीकरण</a>
               </div>
             </div>
           </div>
@@ -181,32 +170,32 @@
           <!-- 4. Events Dropdown -->
           <div class="relative nav-dropdown" onmouseleave="this.classList.remove('force-closed')">
             <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition">
-              <span data-i18n="nav_events">Events</span>
+              <span data-i18n="nav_events">कार्यक्रम</span>
               <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
             </button>
             <div class="nav-dropdown-menu opacity-0 invisible translate-y-1 transition-all duration-200 absolute right-0 top-full pt-1 w-56 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-orange-100 py-2">
-                <a href="#events-past" onclick="navigateFromDropdown(this, 'events-past'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_events_past">Past Events (Drive Links)</a>
-                <a href="#events-future" onclick="navigateFromDropdown(this, 'events-future'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_events_future">Future Events & Notices</a>
+                <a href="#events-past" onclick="navigateFromDropdown(this, 'events-past'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_events_past">विगत कार्यक्रम (ड्राइव लिंक)</a>
+                <a href="#events-future" onclick="navigateFromDropdown(this, 'events-future'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_events_future">आगामी कार्यक्रम एवं सूचनाएँ</a>
               </div>
             </div>
           </div>
 
           <!-- 5. Gallery -->
-          <a href="#gallery" onclick="navigateTo('gallery'); return false;" class="px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition" data-i18n="nav_gallery">Gallery</a>
+          <a href="#gallery" onclick="navigateTo('gallery'); return false;" class="px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition" data-i18n="nav_gallery">चित्र दीर्घा</a>
 
           <!-- 6. Others Dropdown -->
           <div class="relative nav-dropdown" onmouseleave="this.classList.remove('force-closed')">
             <button class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-saffron-50 hover:text-saffron-700 transition">
-              <span data-i18n="nav_others">Others</span>
+              <span data-i18n="nav_others">अन्य</span>
               <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
             </button>
             <div class="nav-dropdown-menu opacity-0 invisible translate-y-1 transition-all duration-200 absolute right-0 top-full pt-1 w-56 z-50">
               <div class="bg-white rounded-xl shadow-xl border border-orange-100 py-2">
-                <a href="#about-sangathan-geet" onclick="navigateFromDropdown(this, 'about-sangathan-geet'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_others_geet">Sangathan Geet</a>
-                <a href="#others-articles" onclick="navigateFromDropdown(this, 'others-articles'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_others_articles">Thought Articles</a>
-                <a href="#others-news" onclick="navigateFromDropdown(this, 'others-news'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_others_news">News Updates</a>
-                <a href="#others-press" onclick="navigateFromDropdown(this, 'others-press'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_others_press">Press Release</a>
+                <a href="#about-sangathan-geet" onclick="navigateFromDropdown(this, 'about-sangathan-geet'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_others_geet">संगठन गीत</a>
+                <a href="#others-articles" onclick="navigateFromDropdown(this, 'others-articles'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_others_articles">विचार-लेख</a>
+                <a href="#others-news" onclick="navigateFromDropdown(this, 'others-news'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_others_news">समाचार अपडेट</a>
+                <a href="#others-press" onclick="navigateFromDropdown(this, 'others-press'); return false;" class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-saffron-50 hover:text-saffron-700" data-i18n="nav_others_press">प्रेस विज्ञप्ति</a>
               </div>
             </div>
           </div>
@@ -214,7 +203,7 @@
           <!-- Join Us Button -->
           <button onclick="openJoinModal()" class="ml-1 inline-flex items-center gap-1.5 bg-saffron-600 hover:bg-saffron-700 text-white px-4 py-2 rounded-full text-sm font-bold shadow-sm transition whitespace-nowrap">
             <i data-lucide="user-plus" class="w-4 h-4"></i>
-            <span data-i18n="nav_join">Join Us</span>
+            <span data-i18n="nav_join">हमसे जुड़ें</span>
           </button>
         </nav>
 
@@ -222,9 +211,9 @@
         <div class="flex items-center gap-2 lg:hidden">
           <button onclick="openJoinModal()" class="inline-flex items-center gap-1 bg-saffron-600 hover:bg-saffron-700 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-sm whitespace-nowrap">
             <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-            <span data-i18n="nav_join">Join Us</span>
+            <span data-i18n="nav_join">हमसे जुड़ें</span>
           </button>
-          <button onclick="toggleMobileMenu()" class="p-2 rounded-xl border border-orange-100 text-gray-800 hover:bg-saffron-50" aria-label="Open Navigation Menu">
+          <button onclick="toggleMobileMenu()" class="p-2 rounded-xl border border-orange-100 text-gray-800 hover:bg-saffron-50" aria-label="नेविगेशन मेनू खोलें">
             <i data-lucide="menu" class="w-6 h-6"></i>
           </button>
         </div>
@@ -233,47 +222,47 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-orange-100 bg-white px-4 py-4 space-y-3 max-h-[80vh] overflow-y-auto shadow-lg">
-      <a href="#home" onclick="navigateTo('home'); toggleMobileMenu(); return false;" class="block py-2 font-semibold text-saffron-700" data-i18n="nav_home">Home</a>
+      <a href="#home" onclick="navigateTo('home'); toggleMobileMenu(); return false;" class="block py-2 font-semibold text-saffron-700" data-i18n="nav_home">मुख्य पृष्ठ</a>
       <div class="border-t border-gray-100 pt-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_about">About</div>
-        <a href="#about-intro" onclick="navigateTo('about-intro'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_about_intro">Ideological Background</a>
-        <a href="#about-objectives" onclick="navigateTo('about-objectives'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_about_objectives">Objectives and Goals</a>
-        <a href="#about-officers" onclick="navigateTo('about-officers'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_about_officers">Officers of Mahila Gatividhi</a>
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_about">परिचय</div>
+        <a href="#about-intro" onclick="navigateTo('about-intro'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_about_intro">वैचारिक पृष्ठभूमि</a>
+        <a href="#about-objectives" onclick="navigateTo('about-objectives'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_about_objectives">उद्देश्य एवं लक्ष्य</a>
+        <a href="#about-officers" onclick="navigateTo('about-officers'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_about_officers">अखिल भारतीय टोली</a>
       </div>
       <div class="border-t border-gray-100 pt-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_worldview">Major Projects</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_worldview">प्रमुख परियोजनाएँ</div>
         <div id="mobile-projects-dropdown" class="space-y-0.5">
           <!-- Populated dynamically with all 7 projects -->
         </div>
       </div>
       <div class="border-t border-gray-100 pt-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_worldview">Worldview</div>
-        <a href="#worldview-overview" onclick="navigateTo('worldview-overview'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_worldview_overview">1. Bharatiya Drishti</a>
-        <a href="#worldview-concepts" onclick="navigateTo('worldview-concepts'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_worldview_concepts">2. Major Projects</a>
-        <a href="#worldview-evaluation" onclick="navigateTo('worldview-evaluation'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_worldview_eval">3. Evaluation (Academic)</a>
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_worldview">प्रमुख परियोजनाएँ</div>
+        <a href="#worldview-overview" onclick="navigateTo('worldview-overview'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_worldview_overview">1. भारतीय दृष्टि</a>
+        <a href="#worldview-concepts" onclick="navigateTo('worldview-concepts'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_worldview_concepts">2. प्रमुख परियोजनाएँ</a>
+        <a href="#worldview-evaluation" onclick="navigateTo('worldview-evaluation'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_worldview_eval">3. मूल्यांकन (शैक्षणिक)</a>
       </div>
       <div class="border-t border-gray-100 pt-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_org">Organization</div>
-        <a href="#org-structure" onclick="navigateTo('org-structure'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_org_structure">Structure & Expansion</a>
-        <a href="#org-responsibilities" onclick="navigateTo('org-responsibilities'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_org_resp">Responsibilities</a>
-        <a href="#org-special" onclick="navigateTo('org-special'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_org_special">Special Initiatives</a>
-        <a href="#org-min-annual" onclick="navigateTo('org-min-annual'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_org_min_annual">Minimum Annual Tasks</a>
-        <a href="#about-framework" onclick="navigateTo('about-framework'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_about_framework">Classification</a>
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_org">संगठन</div>
+        <a href="#org-structure" onclick="navigateTo('org-structure'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_org_structure">संरचना एवं विस्तार चरण</a>
+        <a href="#org-responsibilities" onclick="navigateTo('org-responsibilities'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_org_resp">प्रमुख एवं सह-प्रमुख के दायित्व</a>
+        <a href="#org-special" onclick="navigateTo('org-special'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_org_special">विशेष कार्य</a>
+        <a href="#org-min-annual" onclick="navigateTo('org-min-annual'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_org_min_annual">न्यूनतम वार्षिक कार्य</a>
+        <a href="#about-framework" onclick="navigateTo('about-framework'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_about_framework">प्रांत वर्गीकरण</a>
       </div>
       <div class="border-t border-gray-100 pt-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_events">Events</div>
-        <a href="#events-past" onclick="navigateTo('events-past'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_events_past">Past Events (Drive Links)</a>
-        <a href="#events-future" onclick="navigateTo('events-future'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_events_future">Future Events & Notices</a>
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_events">कार्यक्रम</div>
+        <a href="#events-past" onclick="navigateTo('events-past'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_events_past">विगत कार्यक्रम (ड्राइव लिंक)</a>
+        <a href="#events-future" onclick="navigateTo('events-future'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_events_future">आगामी कार्यक्रम एवं सूचनाएँ</a>
       </div>
       <div class="border-t border-gray-100 pt-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_others">Others</div>
-        <a href="#about-sangathan-geet" onclick="navigateTo('about-sangathan-geet'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_others_geet">Sangathan Geet</a>
-        <a href="#others-articles" onclick="navigateTo('others-articles'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_others_articles">Thought Articles</a>
-        <a href="#others-news" onclick="navigateTo('others-news'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_others_news">News Updates</a>
-        <a href="#others-press" onclick="navigateTo('others-press'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_others_press">Press Release</a>
+        <div class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1" data-i18n="nav_others">अन्य</div>
+        <a href="#about-sangathan-geet" onclick="navigateTo('about-sangathan-geet'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_others_geet">संगठन गीत</a>
+        <a href="#others-articles" onclick="navigateTo('others-articles'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_others_articles">विचार-लेख</a>
+        <a href="#others-news" onclick="navigateTo('others-news'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_others_news">समाचार अपडेट</a>
+        <a href="#others-press" onclick="navigateTo('others-press'); toggleMobileMenu(); return false;" class="block py-1.5 pl-3 text-sm text-gray-700" data-i18n="nav_others_press">प्रेस विज्ञप्ति</a>
       </div>
       <div class="border-t border-gray-100 pt-2 flex flex-wrap gap-4">
-        <a href="#gallery" onclick="navigateTo('gallery'); toggleMobileMenu(); return false;" class="py-1.5 font-semibold text-gray-800" data-i18n="nav_gallery">Gallery</a>
+        <a href="#gallery" onclick="navigateTo('gallery'); toggleMobileMenu(); return false;" class="py-1.5 font-semibold text-gray-800" data-i18n="nav_gallery">चित्र दीर्घा</a>
       </div>
     </div>
   </header>
@@ -295,20 +284,20 @@
 
         <!-- Center: 6 Quick Links -->
         <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">त्वरित लिंक</h4>
           <ul class="space-y-2 text-sm text-gray-400">
-            <li><a href="#about-intro" onclick="navigateTo('about-intro'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_about_intro">Ideological Background</a></li>
-            <li><a href="#about-objectives" onclick="navigateTo('about-objectives'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_about_objectives">Objectives and Goals</a></li>
-            <li><a href="#worldview-concepts" onclick="selectedProjectCode=null; navigateTo('worldview-concepts'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_worldview">Major Projects</a></li>
-            <li><a href="#org-committee" onclick="navigateTo('org-committee'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_org_committee">Executive Committee</a></li>
-            <li><a href="#events-past" onclick="navigateTo('events-past'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_events_past">Past Events (Drive Links)</a></li>
-            <li><a href="#events-future" onclick="navigateTo('events-future'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_events_future">Future Events & Notices</a></li>
+            <li><a href="#about-intro" onclick="navigateTo('about-intro'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_about_intro">वैचारिक पृष्ठभूमि</a></li>
+            <li><a href="#about-objectives" onclick="navigateTo('about-objectives'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_about_objectives">उद्देश्य एवं लक्ष्य</a></li>
+            <li><a href="#worldview-concepts" onclick="selectedProjectCode=null; navigateTo('worldview-concepts'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_worldview">प्रमुख परियोजनाएँ</a></li>
+            <li><a href="#org-committee" onclick="navigateTo('org-committee'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_org_committee">कार्यकारिणी समिति</a></li>
+            <li><a href="#events-past" onclick="navigateTo('events-past'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_events_past">विगत कार्यक्रम (ड्राइव लिंक)</a></li>
+            <li><a href="#events-future" onclick="navigateTo('events-future'); return false;" class="hover:text-saffron-400 transition" data-i18n="nav_events_future">आगामी कार्यक्रम एवं सूचनाएँ</a></li>
           </ul>
         </div>
 
         <!-- Right: Central Offices (केंद्रीय कार्यालय) -->
         <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3" data-i18n="footer_contact">Central Offices</h4>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3" data-i18n="footer_contact">केंद्रीय कार्यालय</h4>
           <ul class="space-y-2 text-xs sm:text-sm text-gray-400 leading-relaxed">
             <li class="flex items-start gap-2">
               <i data-lucide="map-pin" class="w-4 h-4 text-saffron-500 shrink-0 mt-1"></i>
@@ -330,7 +319,7 @@
         </div>
       </div>
       <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
-        <span>© Mahila Gatividhi — Bharatiya Shikshan Mandal. All Rights Reserved.</span>
+        <span>© महिला गतिविधि — भारतीय शिक्षण मंडल। सर्वाधिकार सुरक्षित।</span>
         <span>॥ वयं राष्ट्रे जागृयाम ॥</span>
       </div>
     </div>
@@ -342,9 +331,9 @@
       <div class="bg-saffron-600 px-6 py-4 flex items-center justify-between text-white">
         <div class="flex items-center gap-2">
           <i data-lucide="user-plus" class="w-5 h-5"></i>
-          <h3 class="font-bold text-lg" data-i18n="join_modal_title">Join Mahila Gatividhi — Bharatiya Shikshan Mandal</h3>
+          <h3 class="font-bold text-lg" data-i18n="join_modal_title">महिला गतिविधि से जुड़ें — भारतीय शिक्षण मंडल</h3>
         </div>
-        <button onclick="closeJoinModal()" class="p-1 rounded-lg hover:bg-saffron-700 transition" aria-label="Close Join Modal">
+        <button onclick="closeJoinModal()" class="p-1 rounded-lg hover:bg-saffron-700 transition" aria-label="आवेदन विंडो बंद करें">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -358,25 +347,25 @@
       <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
         <div class="flex items-center gap-2">
           <i data-lucide="lock" class="w-5 h-5 text-saffron-400"></i>
-          <h3 class="font-bold text-base">Mahila Gatividhi Admin Login</h3>
+          <h3 class="font-bold text-base">महिला गतिविधि प्रशासनिक लॉगिन</h3>
         </div>
-        <button onclick="closeAdminLoginModal()" class="p-1 rounded-lg hover:bg-navy-800 text-gray-300" aria-label="Close">
+        <button onclick="closeAdminLoginModal()" class="p-1 rounded-lg hover:bg-navy-800 text-gray-300" aria-label="बंद करें">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
-        <p class="text-xs text-gray-500">Sign in with authorized administrative credentials to manage Prants, Executive Committee, Events, Gallery, Members, and Join Requests.</p>
+        <p class="text-xs text-gray-500">प्रांतों, कार्यकारिणी समिति, कार्यक्रमों, चित्र दीर्घा, सदस्यों एवं आवेदन का प्रबंधन करने के लिए अधिकृत प्रशासनिक विवरण से लॉगिन करें।</p>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Admin Email</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">प्रशासक ईमेल</label>
           <input id="admin-email-input" type="email" required placeholder="vc@baou.edu.in" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200 outline-none text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Password</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">पासवर्ड</label>
           <input id="admin-pass-input" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-saffron-500 focus:ring-2 focus:ring-saffron-200 outline-none text-sm" />
         </div>
         <div id="admin-login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
         <button type="submit" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-2.5 rounded-xl shadow-md transition">
-          Sign In to Admin Panel
+          प्रशासनिक पैनल में लॉगिन करें
         </button>
       </form>
     </div>
@@ -386,8 +375,8 @@
   <div id="admin-edit-modal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-orange-100 overflow-hidden animate-fade-up">
       <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
-        <h3 id="admin-edit-modal-title" class="font-bold text-base">Edit Record</h3>
-        <button onclick="closeAdminEditModal()" class="p-1 rounded-lg hover:bg-navy-800 text-gray-300" aria-label="Close Edit Modal">
+        <h3 id="admin-edit-modal-title" class="font-bold text-base">विवरण संपादित करें</h3>
+        <button onclick="closeAdminEditModal()" class="p-1 rounded-lg hover:bg-navy-800 text-gray-300" aria-label="संपादन विंडो बंद करें">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -405,7 +394,7 @@
         </button>
       </div>
       <div class="bg-black flex items-center justify-center max-h-[75vh]">
-        <img id="lightbox-img" src="" alt="Gallery Preview" class="max-h-[75vh] w-auto object-contain" />
+        <img id="lightbox-img" src="" alt="चित्र दीर्घा पूर्वावलोकन" class="max-h-[75vh] w-auto object-contain" />
       </div>
       <div class="px-5 py-3 bg-orange-50/60 text-xs text-gray-600 flex justify-between">
         <span id="lightbox-caption"></span>
@@ -424,51 +413,51 @@
     const STORAGE_KEY = 'bsm_mahila_gatividhi_state_v12';
 
     const DEFAULT_PRANTS = [
-      { id: 'pr-1', region: 'Dakshin Madhya Kshetra', name: 'Andhra Prant', pramukh: 'Dr. Padmaja Rao', upPramukh: 'Dr. Kavitha Devi', active: true, mandals: 34 },
-      { id: 'pr-2', region: 'Purvi UP Kshetra', name: 'Awadh Prant', pramukh: 'Dr. Seema Srivastava', upPramukh: 'Dr. Ritu Verma', active: true, mandals: 52 },
-      { id: 'pr-3', region: 'Paschim UP Kshetra', name: 'Braj Prant', pramukh: 'Prof. Sunita Sharma', upPramukh: 'Dr. Neetu Goyal', active: true, mandals: 46 },
-      { id: 'pr-4', region: 'Madhya Kshetra', name: 'Chhattisgarh Prant', pramukh: 'Dr. Anjali Tiwari', upPramukh: 'Dr. Madhuri Sahu', active: true, mandals: 42 },
-      { id: 'pr-5', region: 'Assam Kshetra', name: 'Dakshin Assam Prant', pramukh: 'Dr. Barnali Choudhury', upPramukh: 'Smt. Lipika Das', active: true, mandals: 28 },
-      { id: 'pr-6', region: 'Purva Kshetra', name: 'Dakshin Banga Prant', pramukh: 'Prof. Nandini Chatterjee', upPramukh: 'Dr. Moumita Sen', active: true, mandals: 39 },
-      { id: 'pr-7', region: 'Uttar Purva Kshetra', name: 'Dakshin Bihar Prant', pramukh: 'Dr. Rashmi Sinha', upPramukh: 'Dr. Archana Jha', active: true, mandals: 44 },
-      { id: 'pr-8', region: 'Dakshin Madhya Kshetra', name: 'Dakshin Karnataka Prant', pramukh: 'Dr. Gayathri Kulkarni', upPramukh: 'Dr. Shobha Hegde', active: true, mandals: 51 },
-      { id: 'pr-9', region: 'Dakshin Kshetra', name: 'Dakshin Tamil Nadu Prant', pramukh: 'Dr. Meenakshi Sundaram', upPramukh: 'Dr. Priya Narayanan', active: true, mandals: 37 },
-      { id: 'pr-10', region: 'Uttar Kshetra', name: 'Delhi Prant', pramukh: 'Prof. Vandana Mishra', upPramukh: 'Dr. Nidhi Gupta', active: true, mandals: 55 },
-      { id: 'pr-11', region: 'Paschim Kshetra', name: 'Devgiri Prant', pramukh: 'Dr. Vaishali Kulkarni', upPramukh: 'Dr. Snehal Joshi', active: true, mandals: 38 },
-      { id: 'pr-12', region: 'Purvi UP Kshetra', name: 'Goraksh Prant', pramukh: 'Dr. Manju Tripathi', upPramukh: 'Dr. Poonam Pandey', active: true, mandals: 45 },
-      { id: 'pr-13', region: 'Paschim Kshetra', name: 'Gujarat Prant', pramukh: 'Prof. Ami Upadhyay', upPramukh: 'Dr. Bhavna Patel', active: true, mandals: 64 },
-      { id: 'pr-14', region: 'Uttar Kshetra', name: 'Haryana Prant', pramukh: 'Dr. Suman Yadav', upPramukh: 'Dr. Renu Sangwan', active: true, mandals: 49 },
-      { id: 'pr-15', region: 'Uttar Kshetra', name: 'Himachal Prant', pramukh: 'Dr. Kalpana Thakur', upPramukh: 'Dr. Reena Sharma', active: true, mandals: 31 },
-      { id: 'pr-16', region: 'Uttar Kshetra', name: 'Jammu Kashmir Prant', pramukh: 'Dr. Monika Jamwal', upPramukh: 'Dr. Priya Raina', active: true, mandals: 26 },
-      { id: 'pr-17', region: 'Purva Kshetra', name: 'Jharkhand Prant', pramukh: 'Dr. Savita Kumari', upPramukh: 'Dr. Anita Oraon', active: true, mandals: 35 },
-      { id: 'pr-18', region: 'Rajasthan Kshetra', name: 'Jaipur Prant', pramukh: 'Prof. Rajni Sharma', upPramukh: 'Dr. Neelam Rathore', active: true, mandals: 53 },
-      { id: 'pr-19', region: 'Rajasthan Kshetra', name: 'Jodhpur Prant', pramukh: 'Dr. Kiran Bishnoi', upPramukh: 'Dr. Sunita Chouhan', active: true, mandals: 41 },
-      { id: 'pr-20', region: 'Purvi UP Kshetra', name: 'Kashi Prant', pramukh: 'Prof. Madhu Dubey', upPramukh: 'Dr. Swati Upadhyay', active: true, mandals: 56 },
-      { id: 'pr-21', region: 'Purvi UP Kshetra', name: 'Kanpur Prant', pramukh: 'Dr. Alka Dixit', upPramukh: 'Dr. Pragya Shukla', active: true, mandals: 47 },
-      { id: 'pr-22', region: 'Dakshin Kshetra', name: 'Kerala Prant', pramukh: 'Dr. Sreedevi Menon', upPramukh: 'Dr. Anitha Nair', active: true, mandals: 43 },
-      { id: 'pr-23', region: 'Paschim Kshetra', name: 'Konkan Prant', pramukh: 'Dr. Medha Gokhale', upPramukh: 'Prof. Swati Chitale', active: true, mandals: 52 },
-      { id: 'pr-24', region: 'Madhya Kshetra', name: 'Madhya Bharat Prant', pramukh: 'Dr. Sapna Joshi', upPramukh: 'Dr. Ruchi Chaturvedi', active: true, mandals: 50 },
-      { id: 'pr-25', region: 'Madhya Kshetra', name: 'Mahakoshal Prant', pramukh: 'Dr. Vandana Tiwari', upPramukh: 'Dr. Rashmi Dubey', active: true, mandals: 41 },
-      { id: 'pr-26', region: 'Madhya Kshetra', name: 'Malwa Prant', pramukh: 'Dr. Rekha Sharma', upPramukh: 'Dr. Pooja Agrawal', active: true, mandals: 49 },
-      { id: 'pr-27', region: 'Paschim UP Kshetra', name: 'Meerut Prant', pramukh: 'Dr. Archana Tyagi', upPramukh: 'Dr. Swati Tyagi', active: true, mandals: 48 },
-      { id: 'pr-28', region: 'Purva Kshetra', name: 'Odisha East Prant', pramukh: 'Dr. Lopamudra Mohanty', upPramukh: 'Dr. Subhashree Das', active: true, mandals: 36 },
-      { id: 'pr-29', region: 'Purva Kshetra', name: 'Odisha West Prant', pramukh: 'Dr. Sanghamitra Panda', upPramukh: 'Dr. Namita Rath', active: true, mandals: 33 },
-      { id: 'pr-30', region: 'Paschim Kshetra', name: 'Paschim Maharashtra Prant', pramukh: 'Dr. Pallavi Deshmukh', upPramukh: 'Prof. Madhuri Patwardhan', active: true, mandals: 58 },
-      { id: 'pr-31', region: 'Uttar Kshetra', name: 'Punjab Prant', pramukh: 'Dr. Harpreet Kaur', upPramukh: 'Dr. Jasleen Gill', active: true, mandals: 40 },
-      { id: 'pr-32', region: 'Paschim Kshetra', name: 'Saurashtra Prant', pramukh: 'Dr. Hemaxi Dave', upPramukh: 'Dr. Jigna Trivedi', active: true, mandals: 47 },
-      { id: 'pr-33', region: 'Dakshin Madhya Kshetra', name: 'Telangana Prant', pramukh: 'Dr. Bharathi Devi', upPramukh: 'Dr. Madhavi Latha', active: true, mandals: 45 },
-      { id: 'pr-34', region: 'Dakshin Madhya Kshetra', name: 'Uttar Karnataka Prant', pramukh: 'Dr. Shailaja Patil', upPramukh: 'Dr. Deepa Hiremath', active: true, mandals: 43 },
-      { id: 'pr-35', region: 'Dakshin Kshetra', name: 'Uttar Tamil Nadu Prant', pramukh: 'Dr. Revathi Krishnan', upPramukh: 'Dr. Kavitha Subramanian', active: true, mandals: 41 },
-      { id: 'pr-36', region: 'Uttar Purva Kshetra', name: 'Uttar Bihar Prant', pramukh: 'Dr. Poonam Thakur', upPramukh: 'Dr. Nibha Singh', active: true, mandals: 39 },
-      { id: 'pr-37', region: 'Paschim UP Kshetra', name: 'Uttarakhand Prant', pramukh: 'Dr. Mamta Nautiyal', upPramukh: 'Dr. Garima Joshi', active: true, mandals: 37 },
-      { id: 'pr-38', region: 'Paschim Kshetra', name: 'Vidarbha Prant', pramukh: 'Dr. Sujata Deshpande', upPramukh: 'Dr. Shilpa Kelkar', active: true, mandals: 54 },
-      { id: 'pr-39', region: 'Assam Kshetra', name: 'Uttar Assam Prant', pramukh: 'Dr. Ananya Baruah', upPramukh: 'Smt. Prativa Kalita', active: true, mandals: 29 },
-      { id: 'pr-40', region: 'Purva Kshetra', name: 'Uttar Banga Prant', pramukh: 'Dr. Debjani Roy', upPramukh: 'Smt. Rupa Chakraborty', active: true, mandals: 31 },
-      { id: 'pr-41', region: 'Rajasthan Kshetra', name: 'Chittor Prant', pramukh: 'Dr. Manju Rathore', upPramukh: 'Dr. Rekha Meena', active: true, mandals: 44 },
-      { id: 'pr-42', region: 'Assam Kshetra', name: 'Arunachal Prant', pramukh: 'Smt. Yabin Tado', upPramukh: 'Smt. Nyabi Ete', active: true, mandals: 18 },
-      { id: 'pr-43', region: 'Assam Kshetra', name: 'Manipur Prant', pramukh: 'Dr. Ibemhal Devi', upPramukh: 'Smt. Thoibi Devi', active: true, mandals: 22 },
-      { id: 'pr-44', region: 'Assam Kshetra', name: 'Tripura Prant', pramukh: 'Dr. Aparna Debnath', upPramukh: 'Smt. Malati Das', active: true, mandals: 24 },
-      { id: 'pr-45', region: 'Paschim Kshetra', name: 'Goa Prant', pramukh: 'Dr. Smita Nadkarni', upPramukh: 'Smt. Vandana Kamat', active: true, mandals: 21 }
+      { id: 'pr-1', region: 'दक्षिण मध्य क्षेत्र', name: 'आंध्र प्रांत', pramukh: 'डॉ. पद्मजा राव', upPramukh: 'डॉ. कविता देवी', active: true, mandals: 34 },
+      { id: 'pr-2', region: 'पूर्वी उ.प्र. क्षेत्र', name: 'अवध प्रांत', pramukh: 'डॉ. सीमा श्रीवास्तव', upPramukh: 'डॉ. रितु वर्मा', active: true, mandals: 52 },
+      { id: 'pr-3', region: 'पश्चिम उ.प्र. क्षेत्र', name: 'ब्रज प्रांत', pramukh: 'प्रो. सुनीता शर्मा', upPramukh: 'डॉ. नीतू गोयल', active: true, mandals: 46 },
+      { id: 'pr-4', region: 'मध्य क्षेत्र', name: 'छत्तीसगढ़ प्रांत', pramukh: 'डॉ. अंजलि तिवारी', upPramukh: 'डॉ. माधुरी साहू', active: true, mandals: 42 },
+      { id: 'pr-5', region: 'असम क्षेत्र', name: 'दक्षिण असम प्रांत', pramukh: 'डॉ. बर्णाली चौधरी', upPramukh: 'श्रीमती लिपिका दास', active: true, mandals: 28 },
+      { id: 'pr-6', region: 'पूर्व क्षेत्र', name: 'दक्षिण बंग प्रांत', pramukh: 'प्रो. नंदिनी चटर्जी', upPramukh: 'डॉ. मौमिता सेन', active: true, mandals: 39 },
+      { id: 'pr-7', region: 'उत्तर पूर्व क्षेत्र', name: 'दक्षिण बिहार प्रांत', pramukh: 'डॉ. रश्मि सिन्हा', upPramukh: 'डॉ. अर्चना झा', active: true, mandals: 44 },
+      { id: 'pr-8', region: 'दक्षिण मध्य क्षेत्र', name: 'दक्षिण कर्नाटक प्रांत', pramukh: 'डॉ. गायत्री कुलकर्णी', upPramukh: 'डॉ. शोभा हेगड़े', active: true, mandals: 51 },
+      { id: 'pr-9', region: 'दक्षिण क्षेत्र', name: 'दक्षिण तमिलनाडु प्रांत', pramukh: 'डॉ. मीनाक्षी सुंदरम', upPramukh: 'डॉ. प्रिया नारायणन', active: true, mandals: 37 },
+      { id: 'pr-10', region: 'उत्तर क्षेत्र', name: 'दिल्ली प्रांत', pramukh: 'प्रो. वंदना मिश्रा', upPramukh: 'डॉ. निधि गुप्ता', active: true, mandals: 55 },
+      { id: 'pr-11', region: 'पश्चिम क्षेत्र', name: 'देवगिरी प्रांत', pramukh: 'डॉ. वैशाली कुलकर्णी', upPramukh: 'डॉ. स्नेहल जोशी', active: true, mandals: 38 },
+      { id: 'pr-12', region: 'पूर्वी उ.प्र. क्षेत्र', name: 'गोरक्ष प्रांत', pramukh: 'डॉ. मंजू त्रिपाठी', upPramukh: 'डॉ. पूनम पांडेय', active: true, mandals: 45 },
+      { id: 'pr-13', region: 'पश्चिम क्षेत्र', name: 'गुजरात प्रांत', pramukh: 'प्रो. अमी उपाध्याय', upPramukh: 'डॉ. भावना पटेल', active: true, mandals: 64 },
+      { id: 'pr-14', region: 'उत्तर क्षेत्र', name: 'हरियाणा प्रांत', pramukh: 'डॉ. सुमन यादव', upPramukh: 'डॉ. रेणु सांगवान', active: true, mandals: 49 },
+      { id: 'pr-15', region: 'उत्तर क्षेत्र', name: 'हिमाचल प्रांत', pramukh: 'डॉ. कल्पना ठाकुर', upPramukh: 'डॉ. रीना शर्मा', active: true, mandals: 31 },
+      { id: 'pr-16', region: 'उत्तर क्षेत्र', name: 'जम्मू कश्मीर प्रांत', pramukh: 'डॉ. मोनिका जम्वाल', upPramukh: 'डॉ. प्रिया रैना', active: true, mandals: 26 },
+      { id: 'pr-17', region: 'पूर्व क्षेत्र', name: 'झारखंड प्रांत', pramukh: 'डॉ. सविता कुमारी', upPramukh: 'डॉ. अनिता उरांव', active: true, mandals: 35 },
+      { id: 'pr-18', region: 'राजस्थान क्षेत्र', name: 'जयपुर प्रांत', pramukh: 'प्रो. रजनी शर्मा', upPramukh: 'डॉ. नीलम राठौड़', active: true, mandals: 53 },
+      { id: 'pr-19', region: 'राजस्थान क्षेत्र', name: 'जोधपुर प्रांत', pramukh: 'डॉ. किरण बिश्नोई', upPramukh: 'डॉ. सुनीता चौहान', active: true, mandals: 41 },
+      { id: 'pr-20', region: 'पूर्वी उ.प्र. क्षेत्र', name: 'काशी प्रांत', pramukh: 'प्रो. मधु दुबे', upPramukh: 'डॉ. स्वाति उपाध्याय', active: true, mandals: 56 },
+      { id: 'pr-21', region: 'पूर्वी उ.प्र. क्षेत्र', name: 'कानपुर प्रांत', pramukh: 'डॉ. अलका दीक्षित', upPramukh: 'डॉ. प्रज्ञा शुक्ला', active: true, mandals: 47 },
+      { id: 'pr-22', region: 'दक्षिण क्षेत्र', name: 'केरल प्रांत', pramukh: 'डॉ. श्रीदेवी मेनन', upPramukh: 'डॉ. अनीता नायर', active: true, mandals: 43 },
+      { id: 'pr-23', region: 'पश्चिम क्षेत्र', name: 'कोंकण प्रांत', pramukh: 'डॉ. मेधा गोखले', upPramukh: 'प्रो. स्वाति चितले', active: true, mandals: 52 },
+      { id: 'pr-24', region: 'मध्य क्षेत्र', name: 'मध्य भारत प्रांत', pramukh: 'डॉ. सपना जोशी', upPramukh: 'डॉ. रुचि चतुर्वेदी', active: true, mandals: 50 },
+      { id: 'pr-25', region: 'मध्य क्षेत्र', name: 'महाकौशल प्रांत', pramukh: 'डॉ. वंदना तिवारी', upPramukh: 'डॉ. रश्मि दुबे', active: true, mandals: 41 },
+      { id: 'pr-26', region: 'मध्य क्षेत्र', name: 'मालवा प्रांत', pramukh: 'डॉ. रेखा शर्मा', upPramukh: 'डॉ. पूजा अग्रवाल', active: true, mandals: 49 },
+      { id: 'pr-27', region: 'पश्चिम उ.प्र. क्षेत्र', name: 'मेरठ प्रांत', pramukh: 'डॉ. अर्चना त्यागी', upPramukh: 'डॉ. स्वाति त्यागी', active: true, mandals: 48 },
+      { id: 'pr-28', region: 'पूर्व क्षेत्र', name: 'ओडिशा पूर्व प्रांत', pramukh: 'डॉ. लोपामुद्रा मोहंती', upPramukh: 'डॉ. शुभश्री दास', active: true, mandals: 36 },
+      { id: 'pr-29', region: 'पूर्व क्षेत्र', name: 'ओडिशा पश्चिम प्रांत', pramukh: 'डॉ. संघमित्रा पांडा', upPramukh: 'डॉ. नमिता रथ', active: true, mandals: 33 },
+      { id: 'pr-30', region: 'पश्चिम क्षेत्र', name: 'पश्चिम महाराष्ट्र प्रांत', pramukh: 'डॉ. पल्लवी देशमुख', upPramukh: 'प्रो. माधुरी पटवर्धन', active: true, mandals: 58 },
+      { id: 'pr-31', region: 'उत्तर क्षेत्र', name: 'पंजाब प्रांत', pramukh: 'डॉ. हरप्रीत कौर', upPramukh: 'डॉ. जसलीन गिल', active: true, mandals: 40 },
+      { id: 'pr-32', region: 'पश्चिम क्षेत्र', name: 'सौराष्ट्र प्रांत', pramukh: 'डॉ. हेमाक्षी दवे', upPramukh: 'डॉ. जिज्ञा त्रिवेदी', active: true, mandals: 47 },
+      { id: 'pr-33', region: 'दक्षिण मध्य क्षेत्र', name: 'तेलंगाना प्रांत', pramukh: 'डॉ. भारती देवी', upPramukh: 'डॉ. माधवी लता', active: true, mandals: 45 },
+      { id: 'pr-34', region: 'दक्षिण मध्य क्षेत्र', name: 'उत्तर कर्नाटक प्रांत', pramukh: 'डॉ. शैलजा पाटिल', upPramukh: 'डॉ. दीपा हिरेमठ', active: true, mandals: 43 },
+      { id: 'pr-35', region: 'दक्षिण क्षेत्र', name: 'उत्तर तमिलनाडु प्रांत', pramukh: 'डॉ. रेवती कृष्णन', upPramukh: 'डॉ. कविता सुब्रमण्यन', active: true, mandals: 41 },
+      { id: 'pr-36', region: 'उत्तर पूर्व क्षेत्र', name: 'उत्तर बिहार प्रांत', pramukh: 'डॉ. पूनम ठाकुर', upPramukh: 'डॉ. निभा सिंह', active: true, mandals: 39 },
+      { id: 'pr-37', region: 'पश्चिम उ.प्र. क्षेत्र', name: 'उत्तराखंड प्रांत', pramukh: 'डॉ. ममता नौटियाल', upPramukh: 'डॉ. गरिमा जोशी', active: true, mandals: 37 },
+      { id: 'pr-38', region: 'पश्चिम क्षेत्र', name: 'विदर्भ प्रांत', pramukh: 'डॉ. सुजाता देशपांडे', upPramukh: 'डॉ. शिल्पा केलकर', active: true, mandals: 54 },
+      { id: 'pr-39', region: 'असम क्षेत्र', name: 'उत्तर असम प्रांत', pramukh: 'डॉ. अनन्या बरुआ', upPramukh: 'श्रीमती प्रतिभा कलिता', active: true, mandals: 29 },
+      { id: 'pr-40', region: 'पूर्व क्षेत्र', name: 'उत्तर बंग प्रांत', pramukh: 'डॉ. देबजानी रॉय', upPramukh: 'श्रीमती रूपा चक्रवर्ती', active: true, mandals: 31 },
+      { id: 'pr-41', region: 'राजस्थान क्षेत्र', name: 'चित्तौड़ प्रांत', pramukh: 'डॉ. मंजू राठौड़', upPramukh: 'डॉ. रेखा मीणा', active: true, mandals: 44 },
+      { id: 'pr-42', region: 'असम क्षेत्र', name: 'अरुणाचल प्रांत', pramukh: 'श्रीमती याबिन तादो', upPramukh: 'श्रीमती न्याबी एते', active: true, mandals: 18 },
+      { id: 'pr-43', region: 'असम क्षेत्र', name: 'मणिपुर प्रांत', pramukh: 'डॉ. इबेमहाल देवी', upPramukh: 'श्रीमती थोइबी देवी', active: true, mandals: 22 },
+      { id: 'pr-44', region: 'असम क्षेत्र', name: 'त्रिपुरा प्रांत', pramukh: 'डॉ. अपर्णा देवनाथ', upPramukh: 'श्रीमती मालती दास', active: true, mandals: 24 },
+      { id: 'pr-45', region: 'पश्चिम क्षेत्र', name: 'गोवा प्रांत', pramukh: 'डॉ. स्मिता नाडकर्णी', upPramukh: 'श्रीमती वंदना कामत', active: true, mandals: 21 }
     ];
 
     const PRANT_HI_MAP = {
@@ -520,10 +509,9 @@
     };
 
     function getPrantField(p, field) {
-      if (currentLang === 'hi') {
-        if (p[`${field}_hi`]) return p[`${field}_hi`];
-        if (PRANT_HI_MAP[p.id] && PRANT_HI_MAP[p.id][field]) return PRANT_HI_MAP[p.id][field];
-      }
+      if (p[`${field}_hi`]) return p[`${field}_hi`];
+      if (/[\u0900-\u097f]/.test(p[field] || '')) return p[field];
+      if (PRANT_HI_MAP[p.id] && PRANT_HI_MAP[p.id][field]) return PRANT_HI_MAP[p.id][field];
       return p[field] || '';
     }
 
@@ -533,202 +521,124 @@
       committee: [
         {
           id: 'ec-1',
-          name: 'Prof. Dr. Ami Upadhyay',
-          name_hi: 'प्रो. डॉ. अमी उपाध्याय',
-          name_gu: 'પ્રો. ડૉ. અમી ઉપાધ્યાય',
-          designation: 'Akhil Bharatiya Mahila Pramukh',
-          designation_hi: 'अखिल भारतीय महिला प्रमुख',
-          designation_gu: 'અખિલ ભારતીય મહિલા પ્રમુખ',
-          region: 'Akhil Bharatiya Mahila Pramukh',
-          region_hi: 'अखिल भारतीय महिला प्रमुख',
-          region_gu: 'અખિલ ભારતીય મહિલા પ્રમુખ',
-          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=Photo'
+          name: 'प्रो. डॉ. अमी उपाध्याय',
+          designation: 'अखिल भारतीय महिला प्रमुख',
+          region: 'अखिल भारतीय महिला प्रमुख',
+          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0'
         },
         {
           id: 'ec-2',
-          name: 'Dr. Vibhuti Gaur',
-          name_hi: 'डॉ. विभूति गौर',
-          name_gu: 'ડૉ. વિભૂતિ ગૌર',
-          designation: 'Akhil Bharatiya Toli Member',
-          designation_hi: 'अखिल भारतीय टोली सदस्य',
-          designation_gu: 'અખિલ ભારતીય ટોળી સદસ્ય',
-          region: 'Akhil Bharatiya Toli',
-          region_hi: 'अखिल भारतीय टोली',
-          region_gu: 'અખિલ ભારતીય ટોળી',
-          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=Photo'
+          name: 'डॉ. विभूति गौर',
+          designation: 'अखिल भारतीय टोली सदस्य',
+          region: 'अखिल भारतीय टोली',
+          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0'
         },
         {
           id: 'ec-3',
-          name: 'Dr. Anjali Ji',
-          name_hi: 'डॉ. अंजलि जी',
-          name_gu: 'ડૉ. અંજલિ જી',
-          designation: 'Akhil Bharatiya Toli Member',
-          designation_hi: 'अखिल भारतीय टोली सदस्य',
-          designation_gu: 'અખિલ ભારતીય ટોળી સદસ્ય',
-          region: 'Akhil Bharatiya Toli',
-          region_hi: 'अखिल भारतीय टोली',
-          region_gu: 'અખિલ ભારતીય ટોળી',
-          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=Photo'
+          name: 'डॉ. अंजलि जी',
+          designation: 'अखिल भारतीय टोली सदस्य',
+          region: 'अखिल भारतीय टोली',
+          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0'
         },
         {
           id: 'ec-4',
-          name: 'Dr. Binota Ji',
-          name_hi: 'डॉ. बिनोता जी',
-          name_gu: 'ડૉ. બિનોતા જી',
-          designation: 'Akhil Bharatiya Toli Member',
-          designation_hi: 'अखिल भारतीय टोली सदस्य',
-          designation_gu: 'અખિલ ભારતીય ટોળી સદસ્ય',
-          region: 'Akhil Bharatiya Toli',
-          region_hi: 'अखिल भारतीय टोली',
-          region_gu: 'અખિલ ભારતીય ટોળી',
-          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=Photo'
+          name: 'डॉ. बिनोता जी',
+          designation: 'अखिल भारतीय टोली सदस्य',
+          region: 'अखिल भारतीय टोली',
+          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0'
         },
         {
           id: 'ec-5',
-          name: 'Dr. Parimala Kulkarni Tyagi',
-          name_hi: 'डॉ. परिमला कुलकर्णी त्यागी',
-          name_gu: 'ડૉ. પરિમલા કુલકર્ણી ત્યાગી',
-          designation: 'Akhil Bharatiya Toli Member',
-          designation_hi: 'अखिल भारतीय टोली सदस्य',
-          designation_gu: 'અખિલ ભારતીય ટોળી સદસ્ય',
-          region: 'Akhil Bharatiya Toli',
-          region_hi: 'अखिल भारतीय टोली',
-          region_gu: 'અખિલ ભારતીય ટોળી',
-          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=Photo'
+          name: 'डॉ. परिमला कुलकर्णी त्यागी',
+          designation: 'अखिल भारतीय टोली सदस्य',
+          region: 'अखिल भारतीय टोली',
+          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0'
         },
         {
           id: 'ec-6',
-          name: 'Dr. Poonam Singh',
-          name_hi: 'डॉ. पूनम सिंह',
-          name_gu: 'ડૉ. પૂનમ સિંહ',
-          designation: 'Akhil Bharatiya Toli Member',
-          designation_hi: 'अखिल भारतीय टोली सदस्य',
-          designation_gu: 'અખિલ ભારતીય ટોળી સદસ્ય',
-          region: 'Akhil Bharatiya Toli',
-          region_hi: 'अखिल भारतीय टोली',
-          region_gu: 'અખિલ ભારતીય ટોળી',
-          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=Photo'
+          name: 'डॉ. पूनम सिंह',
+          designation: 'अखिल भारतीय टोली सदस्य',
+          region: 'अखिल भारतीय टोली',
+          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0'
         },
         {
           id: 'ec-7',
-          name: 'Dr. Chetana Ji',
-          name_hi: 'डॉ. चेतना जी',
-          name_gu: 'ડૉ. ચેતના જી',
-          designation: 'Akhil Bharatiya Toli Member',
-          designation_hi: 'अखिल भारतीय टोली सदस्य',
-          designation_gu: 'અખિલ ભારતીય ટોળી સદસ્ય',
-          region: 'Akhil Bharatiya Toli',
-          region_hi: 'अखिल भारतीय टोली',
-          region_gu: 'અખિલ ભારતીય ટોળી',
-          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=Photo'
+          name: 'डॉ. चेतना जी',
+          designation: 'अखिल भारतीय टोली सदस्य',
+          region: 'अखिल भारतीय टोली',
+          photo: 'https://placehold.co/400x400/fff7ed/c84b06?text=%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A5%80%E0%A4%B0'
         }
       ],
       pastEvents: [
         {
           id: 'pe-1',
-          title: 'Akhil Bharatiya Mahila Gatividhi Abhyas Varg 2026',
-          title_hi: 'अखिल भारतीय महिला गतिविधि अभ्यास वर्ग 2026',
-          title_gu: 'અખિલ ભારતીય મહિલા ગતિવિધિ અભ્યાસ વર્ગ 2026',
+          title: 'अखिल भारतीय महिला गतिविधि अभ्यास वर्ग 2026',
           date: '2026-01-18',
-          location: 'Nagpur Kendra',
-          location_hi: 'नागपुर केंद्र',
-          location_gu: 'નાગપુર કેન્દ્ર',
-          description: 'Two-day residential study camp (Abhyas Varg) on Women’s Activity Guidebook Yugabda 5128 (2026) and Major Projects.',
-          description_hi: 'महिला गतिविधि मार्गदर्शिका युगाब्द 5128 (2026) एवं प्रमुख परियोजनाओं पर दो दिवसीय आवासीय अभ्यास वर्ग।',
-          description_gu: 'મહિલા ગતિવિધિ માર્ગદર્શિકા યુગાબ્દ 5128 (2026) અને પ્રમુખ પરિયોજનાઓ પર બે દિવસીય નિવાસી અભ્યાસ વર્ગ.',
+          location: 'नागपुर केंद्र',
+          description: 'महिला गतिविधि मार्गदर्शिका युगाब्द 5128 (2026) एवं प्रमुख परियोजनाओं पर दो दिवसीय आवासीय अभ्यास वर्ग।',
           driveLink: 'https://drive.google.com/'
         },
         {
           id: 'pe-2',
-          title: 'Shubhankuram & Garbh Sanskar National Seminar',
-          title_hi: 'शुभांकुरम् एवं गर्भ संस्कार राष्ट्रीय संगोष्ठी',
-          title_gu: 'શુભાંકુરમ્ અને ગર્ભ સંસ્કાર રાષ્ટ્રીય સંગોષ્ઠી',
+          title: 'शुभांकुरम् एवं गर्भ संस्कार राष्ट्रीय संगोष्ठी',
           date: '2026-02-08',
-          location: 'Gujarat Prant Kendra',
-          location_hi: 'गुजरात प्रांत केंद्र',
-          location_gu: 'ગુજરાત પ્રાંત કેન્દ્ર',
-          description: 'Seminar on "I am the Creator of a Radiant Nation" connecting mothers with the Indian knowledge tradition and scientific outlook.',
-          description_hi: '"मैं तेजस्वी राष्ट्र की निर्मात्री" विषयक संगोष्ठी — माताओं को भारतीय ज्ञान परंपरा और वैज्ञानिक दृष्टि से जोड़ने हेतु।',
-          description_gu: '"હું તેજસ્વી રાષ્ટ્રની નિર્માત્રી" વિષયક સંગોષ્ઠી — માતાઓને ભારતીય જ્ઞાન પરંપરા અને વૈજ્ઞાનિક દૃષ્ટિ સાથે જોડવા માટે.',
+          location: 'गुजरात प्रांत केंद्र',
+          description: '"मैं तेजस्वी राष्ट्र की निर्मात्री" विषयक संगोष्ठी — माताओं को भारतीय ज्ञान परंपरा और वैज्ञानिक दृष्टि से जोड़ने हेतु।',
           driveLink: 'https://drive.google.com/'
         }
       ],
       futureEvents: [
         {
           id: 'fe-1',
-          title: 'Prant Level Two-Day Mahila Gatividhi Abhyas Varg',
-          title_hi: 'प्रांत स्तरीय दो दिवसीय महिला गतिविधि अभ्यास वर्ग',
-          title_gu: 'પ્રાંત સ્તરીય બે દિવસીય મહિલા ગતિવિધિ અભ્યાસ વર્ગ',
+          title: 'प्रांत स्तरीय दो दिवसीय महिला गतिविधि अभ्यास वर्ग',
           date: '2026-12-28',
-          venue: 'Gujarat Prant Kendra, Ahmedabad',
-          venue_hi: 'गुजरात प्रांत केंद्र, अहमदाबाद',
-          venue_gu: 'ગુજરાત પ્રાંત કેન્દ્ર, અમદાવાદ',
-          notification: 'Registration open for Prant Toli and Jila Toli Karyakartas (Minimum 5 members per Toli).',
-          notification_hi: 'प्रांत टोली एवं जिला टोली कार्यकर्ताओं के लिए पंजीकरण प्रारंभ है (प्रत्येक टोली में न्यूनतम 5 सदस्य)।',
-          notification_gu: 'પ્રાંત ટોળી અને જિલ્લા ટોળી કાર્યકર્તાઓ માટે નોંધણી શરૂ છે (દરેક ટોળીમાં ન્યૂનતમ 5 સભ્યો).'
+          venue: 'गुजरात प्रांत केंद्र, अहमदाबाद',
+          notification: 'प्रांत टोली एवं जिला टोली कार्यकर्ताओं के लिए पंजीकरण प्रारंभ है (प्रत्येक टोली में न्यूनतम 5 सदस्य)।'
         },
         {
           id: 'fe-2',
-          title: 'National Seminar on Women-Centred Research (Mahila Shodh)',
-          title_hi: 'महिला-केंद्रित शोध (महिला शोध) पर राष्ट्रीय संगोष्ठी',
-          title_gu: 'મહિલા-કેન્દ્રિત શોધ (મહિલા શોધ) પર રાષ્ટ્રીય સંગોષ્ઠી',
+          title: 'महिला-केंद्रित शोध (महिला शोध) पर राष्ट्रीय संगोष्ठी',
           date: '2027-01-15',
-          venue: 'New Delhi Kendra',
-          venue_hi: 'नई दिल्ली केंद्र',
-          venue_gu: 'નવી દિલ્હી કેન્દ્ર',
-          notification: 'Call for research papers based on the six dimensions of Indian womanhood.',
-          notification_hi: 'भारतीय नारीत्व के छह आयामों पर आधारित शोध पत्र आमंत्रित हैं।',
-          notification_gu: 'ભારતીય નારીત્વના છ આયામો પર આધારિત શોધ પત્રો આમંત્રિત છે.'
+          venue: 'नई दिल्ली केंद्र',
+          notification: 'भारतीय नारीत्व के छह आयामों पर आधारित शोध पत्र आमंत्रित हैं।'
         }
       ],
       gallery: [
         {
           id: 'gal-1',
-          title: 'Matrishakti Awakening Sammelan',
-          title_hi: 'मातृशक्ति जागरण सम्मेलन',
-          title_gu: 'માતૃશક્તિ જાગરણ સંમેલન',
-          caption: 'Organising scattered Matrishakti on one platform for nation-building.',
-          caption_hi: 'राष्ट्र-निर्माण के लिए बिखरी हुई मातृशक्ति को एक मंच पर संगठित करना।',
-          caption_gu: 'રાષ્ટ્ર-નિર્માણ માટે વિખરાયેલી માતૃશક્તિને એક મંચ પર સંગઠિત કરવી.',
+          title: 'मातृशक्ति जागरण सम्मेलन',
+          caption: 'राष्ट्र-निर्माण के लिए बिखरी हुई मातृशक्ति को एक मंच पर संगठित करना।',
           date: '2026-02-12',
-          url: 'https://placehold.co/800x550/fff7ed/c84b06?text=Matrishakti+Sammelan'
+          url: 'https://placehold.co/800x550/fff7ed/c84b06?text=%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A5%83%E0%A4%B6%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A5%87%E0%A4%B2%E0%A4%A8'
         },
         {
           id: 'gal-2',
-          title: 'Kutumb Prabodhan & Mothers Convention',
-          title_hi: 'कुटुम्ब प्रबोधन एवं मातृ सम्मेलन',
-          title_gu: 'કુટુંબ પ્રબોધન અને માતૃ સંમેલન',
-          caption: 'Empowering Matrishakti as the axis of the family to pass on cultural values.',
-          caption_hi: 'पीढ़ी-दर-पीढ़ी सांस्कृतिक संस्कारों के संचरण हेतु परिवार की धुरी के रूप में मातृशक्ति का सशक्तिकरण।',
-          caption_gu: 'પેઢી-દર-પેઢી સાંસ્કૃતિક સંસ્કારોના સંચરણ માટે પરિવારની ધરી તરીકે માતૃશક્તિનું સશક્તિકરણ.',
+          title: 'कुटुम्ब प्रबोधन एवं मातृ सम्मेलन',
+          caption: 'पीढ़ी-दर-पीढ़ी सांस्कृतिक संस्कारों के संचरण हेतु परिवार की धुरी के रूप में मातृशक्ति का सशक्तिकरण।',
           date: '2026-01-26',
-          url: 'https://placehold.co/800x550/fff7ed/c84b06?text=Kutumb+Prabodhan'
+          url: 'https://placehold.co/800x550/fff7ed/c84b06?text=%E0%A4%95%E0%A5%81%E0%A4%9F%E0%A5%81%E0%A4%AE%E0%A5%8D%E0%A4%AC%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AC%E0%A5%8B%E0%A4%A7%E0%A4%A8'
         },
         {
           id: 'gal-3',
-          title: 'Niramaya Jeevan — Aahar-Vihar Workshop',
-          title_hi: 'निरामय जीवन — आहार-विहार कार्यशाला',
-          title_gu: 'નિરામય જીવન — આહાર-વિહાર કાર્યશાળા',
-          caption: 'Ayurveda-based healthy lifestyle and daily/seasonal routine workshop.',
-          caption_hi: 'आयुर्वेद आधारित स्वस्थ जीवनशैली तथा दिनचर्या एवं ऋतुचर्या कार्यशाला।',
-          caption_gu: 'આયુર્વેદ આધારિત સ્વસ્થ જીવનશૈલી તથા દિનચર્યા અને ઋતુચર્યા કાર્યશાળા.',
+          title: 'निरामय जीवन — आहार-विहार कार्यशाला',
+          caption: 'आयुर्वेद आधारित स्वस्थ जीवनशैली तथा दिनचर्या एवं ऋतुचर्या कार्यशाला।',
           date: '2026-01-10',
-          url: 'https://placehold.co/800x550/fff7ed/c84b06?text=Niramaya+Jeevan'
+          url: 'https://placehold.co/800x550/fff7ed/c84b06?text=%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%AF%20%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A8'
         }
       ],
       members: [
-        { id: 'mem-1', name: 'Dr. Ami Upadhyay', role: 'Akhil Bharatiya Mahila Pramukh', prant: 'Gujarat Prant', email: 'mahilapramukh@bsmbharat.org' },
-        { id: 'mem-2', name: 'Dr. Bhavna Patel', role: 'Prant Sah-Pramukh', prant: 'Gujarat Prant', email: 'gujarat.mahila@bsmbharat.org' },
-        { id: 'mem-3', name: 'Dr. Pallavi Deshmukh', role: 'Prant Mahila Pramukh', prant: 'Paschim Maharashtra Prant', email: 'maharashtra.mahila@bsmbharat.org' },
-        { id: 'mem-4', name: 'Prof. Vandana Mishra', role: 'Prant Mahila Pramukh', prant: 'Delhi Prant', email: 'delhi.mahila@bsmbharat.org' }
+        { id: 'mem-1', name: 'डॉ. अमी उपाध्याय', role: 'अखिल भारतीय महिला प्रमुख', prant: 'गुजरात प्रांत', email: 'mahilapramukh@bsmbharat.org' },
+        { id: 'mem-2', name: 'डॉ. भावना पटेल', role: 'प्रांत सह-प्रमुख', prant: 'गुजरात प्रांत', email: 'gujarat.mahila@bsmbharat.org' },
+        { id: 'mem-3', name: 'डॉ. पल्लवी देशमुख', role: 'प्रांत महिला प्रमुख', prant: 'पश्चिम महाराष्ट्र प्रांत', email: 'maharashtra.mahila@bsmbharat.org' },
+        { id: 'mem-4', name: 'प्रो. वंदना मिश्रा', role: 'प्रांत महिला प्रमुख', prant: 'दिल्ली प्रांत', email: 'delhi.mahila@bsmbharat.org' }
       ],
       joinRequests: [
         {
           id: 'jr-1',
-          name: 'Dr. Neha Shah',
+          name: 'डॉ. नेहा शाह',
           email: 'neha.shah@example.org',
           phone: '+91 98250 11223',
-          region: 'Gujarat Prant',
+          region: 'गुजरात प्रांत',
           submittedAt: '2026-12-12',
           read: false
         }
@@ -764,357 +674,14 @@
     }
 
     let appData = loadAppState();
-    let currentLang = 'hi';
     let currentRoute = 'home';
     let isAdminLoggedIn = sessionStorage.getItem('bsm_admin_auth') === 'true';
     let activeAdminTab = 'joinRequests';
     let prantSearchQuery = '';
     let selectedProjectCode = null;
 
-    // Authentic Guidebook Content (Yugabda 5128 / 2026) in English, Hindi, and Gujarati
+    // Authentic Hindi Guidebook Content (Yugabda 5128 / 2026)
     const GUIDEBOOK = {
-      en: {
-        ui: {
-          nav_home: 'Home',
-          nav_about: 'About',
-          nav_about_intro: 'Ideological Background',
-          nav_about_objectives: 'Objectives and Goals',
-          nav_about_officers: 'Akhil Bharatiya Toli',
-          nav_about_framework: 'Classification',
-          nav_worldview: 'Major Projects',
-          nav_worldview_overview: '1. Bharatiya Drishti',
-          nav_worldview_concepts: '2. Major Projects',
-          nav_worldview_eval: '3. Evaluation (Academic)',
-          nav_org: 'Organization',
-          nav_org_structure: 'Structure & Expansion',
-          nav_org_resp: 'Responsibilities',
-          nav_org_special: 'Special Initiatives',
-          nav_org_committee: 'Executive Committee',
-          nav_org_min_annual: 'Minimum Annual Tasks',
-          nav_events: 'Events',
-          nav_events_past: 'Past Events (Drive Links)',
-          nav_events_future: 'Future Events & Notices',
-          nav_gallery: 'Gallery',
-          nav_others: 'Others',
-          nav_others_geet: 'Sangathan Geet',
-          nav_others_articles: 'Thought Articles',
-          nav_others_news: 'News Updates',
-          nav_others_press: 'Press Release',
-          nav_members: 'Members',
-          nav_join: 'Join Us',
-          nav_login: 'Login',
-          nav_admin_dashboard: 'Admin Dashboard',
-          notice_badge: 'Samachar',
-          view_all: 'View All',
-          footer_desc: "Women's Activity (Mahila Gatividhi) • Guidebook for Workers • Yugabda 5128 (2026). Awakening Matrishakti for a cultured, educated, healthy and organised society.",
-          footer_quick: 'Quick Navigation',
-          footer_contact: 'Central Offices',
-          join_modal_title: 'Join Mahila Gatividhi — Bharatiya Shikshan Mandal',
-          hero_badge: 'Yugabda 5128 (2026) • Guidebook for Workers',
-          hero_title: 'MAHILA GATIVIDHI',
-          hero_sub: 'BHARATIYA SHIKSHAN MANDAL',
-          hero_tagline: 'Working to organise and awaken Matrishakti (the power of motherhood) and to ensure its strong participation in building a cultured, educated, healthy and organised society.',
-          cta_learn: 'Ideological Background',
-          cta_objectives: 'Objectives and Goals',
-          cta_events: 'Future Events & Notices',
-          dhyeya_label: 'DHYEYA VAKYA',
-          dhyeya_text: 'Bharatiya Shikshan Mandal is dedicated to the cause of National Resurgence through the integration of Bharatiyata into the POLICY, CURRICULUM, and METHODOLOGY of the entire educational system by means of RESEARCH, AWARENESS, ORIENTATION, PUBLICATION, and ORGANIZATION.',
-          sloka_title: 'DHYEYA SLOKA',
-          sloka_meaning: 'Meaning: Karma is that which does not lead to any bondage, education is that which liberates. All other karmas and forms of learning are merely diligent efforts and skills.',
-          prarthana_title: 'PRARTHANA',
-          prarthana_meaning: 'Meaning: O Lord, may this prayer of ours be fulfilled — that whatever we have received from society, the nation, and nature during our lifetime, we may return even more with gratitude, dedication, and continuous service for the welfare of all.',
-          kalyan_title: 'KALYAN MANTRA',
-          kalyan_meaning: 'Meaning: May all beings be happy. May all be free from illness. May all witness auspiciousness and welfare. May none suffer from sorrow or misfortune. May peace prevail at the physical, mental, and spiritual levels.',
-          prants_heading: 'Prants & Active Organizational Reach Across Bharat',
-          prants_sub: 'Province (Prant) and District-level Mahila Gatividhi Toli network across Bharat.',
-          kpi_prants: 'Total Prants',
-          kpi_active: 'Active Prants',
-          kpi_mandals: 'Active Mandals',
-          prants_search: 'Search by Prant, Region, Pramukh, or Up Pramukh...',
-          notice_fallback: 'Mahila Gatividhi • Guidebook for Workers • Yugabda 5128 (2026)',
-          future_events_heading: 'Future Events & Notices',
-          future_events_sub: 'Upcoming Programmes',
-          future_events_empty: 'No upcoming notifications at present.',
-          past_events_heading: 'Past Events',
-          past_events_sub: 'Archives & Photo Repositories',
-          past_events_drive_btn: 'Google Drive Photos',
-          officers_eyebrow: 'Mahila Gatividhi • Bharatiya Shikshan Mandal',
-          officers_sub: 'National and Prant-level leadership guiding Women’s Activity across Bharat.',
-          committee_eyebrow: 'Mahila Gatividhi',
-          committee_heading: 'Executive Committee',
-          gallery_eyebrow: 'Visual Glimpses',
-          gallery_heading: 'Photo Gallery',
-          toast_join_submitted: 'Thank you! Your Join Us request has been submitted to Mahila Gatividhi.',
-          toast_admin_signin: 'Signed in to Mahila Gatividhi Admin Panel.',
-          toast_admin_logout: 'Logged out of Admin Panel.',
-          toast_admin_invalid: 'Invalid credentials. Please check your authorized Admin Email and Password.',
-          toast_join_read: 'Join request marked as read.',
-          toast_prant_moved: 'Moved {name} to position #{pos}.',
-          toast_prant_sorted: 'Sorted all Prants alphabetically.',
-          toast_prant_deleted: 'Prant card removed.',
-          toast_prant_updated: 'Prant card updated.',
-          toast_ec_saved: 'Executive Committee member saved.',
-          toast_ec_deleted: 'Committee member deleted.',
-          toast_fe_added: 'Future event published.',
-          toast_fe_deleted: 'Future event deleted.',
-          toast_pe_added: 'Past event added.',
-          toast_pe_deleted: 'Past event deleted.',
-          toast_gal_added: 'Photo added to gallery.',
-          toast_gal_deleted: 'Gallery photo deleted.',
-          toast_mem_added: 'Member added to directory.',
-          toast_mem_deleted: 'Member removed from directory.'
-        },
-        intro: {
-          subtitle: 'Women’s Activity (Mahila Gatividhi) • Guidebook for Workers • Yugabda 5128 (2026)',
-          title: 'Ideological Background',
-          worldviewTitle: '1. Bharatiya Drishti',
-          paragraphs: [
-            'In Indian culture, woman is regarded as the foundational power of creation and the inspiring force of social life. From the Vedas to modern times, Indian thought has honoured her not merely as the axis of the family, but as a bearer of culture, knowledge, compassion and creativity.',
-            'In the Indian tradition, the presiding goddesses of power, prosperity and knowledge — Maa Durga, Maa Lakshmi and Maa Saraswati — represent the various dimensions of women’s power (Nari Shakti). Today too, while fulfilling their family responsibilities, Indian women are providing outstanding leadership in fields such as education, science, politics, administration, defence, sports and space.',
-            'The mother is regarded as the child’s first guru. The seeds of a child’s personality, character, sanskar (values and refinement) and life values are sown within the family. Woman is the mistress of the home, the giver of values, a guide and a principal force in building society. With this vision, the Women’s Activity of Bharatiya Shikshan Mandal works to organise and awaken Matrishakti (the power of motherhood) and to ensure its strong participation.'
-          ]
-        },
-        objectives: {
-          title: '2. Objectives and Goals',
-          intro: 'The main objectives of the Women’s Activity are as follows:',
-          items: [
-            { code: '2.1', text: 'Familiarize young men and women with the importance of timely marriage and the householder stage (Grihasthashram).' },
-            { code: '2.2', text: 'Connect mothers with the Indian knowledge tradition and scientific perspective for prenatal nurturing (Garbha Sanskar) and raising noble progeny.' },
-            { code: '2.3', text: 'Ensure active participation of both parents in the all-round development of children from infancy to adolescence.' },
-            { code: '2.4', text: 'Ensure an active and alert role of mothers in preparing children for education.' },
-            { code: '2.5', text: 'Organize scattered maternal strength in society onto a single platform and ensure their contribution to nation-building.' },
-            { code: '2.6', text: 'Build a positive environment grounded in the Indian worldview across family, society, and education.' },
-            { code: '2.7', text: 'Prepare women-centered study modules.' },
-            { code: '2.8', text: 'Conduct women-centered research.' },
-            { code: '2.9', text: 'Make the family a participative institution and clarify the roles of both mother and father within it.' },
-            { code: '2.10', text: 'Arrange specialized training and guidance for single parents.' },
-            { code: '2.11', text: 'Connect women doing distinctive and commendable work in society with the Women’s Wing, and utilize their strength and capability for society and the nation.' },
-            { code: '2.12', text: 'Raise awareness and motivate women toward financial literacy, entrepreneurship, innovation, and startup culture so they can become economically self-reliant while contributing to job creation and economic growth.' },
-            { code: '2.13', text: 'Strengthen India’s tradition of women’s knowledge and social contribution while developing leadership capacity, self-reliance, and social responsibility.' },
-            { code: '2.14', text: 'Build awareness for adopting technology adaptation, technical tools, and digital practices in daily life, workplaces, and society.' },
-            { code: '2.15', text: 'Foster a nation-centered mindset while cultivating a global outlook—namely the spirit of Vishwamitra (friend of the world).' },
-            { code: '2.16', text: 'Encourage a value-based Indian lifestyle.' },
-            { code: '2.17', text: 'Inspire families to set a Vision, Mission, and Annual Goals for a happy, organized, and progressive household.' },
-            { code: '2.18', text: 'Provide support to help women become successful entrepreneurs.' }
-          ]
-        },
-        projectsTitle: '2. Major Projects (2.1 – 2.7)',
-        projects: [
-          {
-            code: '2.1',
-            title: 'Shubhankuram Project',
-            sections: [
-              { heading: '2.1.1 Concept', items: ['The period from early conception until a child’s school entry is the foundation of life; during this stage, the mother is the child’s first guru.'] },
-              { heading: '2.1.2 Key Topics', items: [
-                '1. Development of the ten senses (Dashendriya)',
-                '2. Building values and virtues',
-                '3. Preparation for education.',
-                '4. Promotion of ideal life values'
-              ]},
-              { heading: '2.1.3 Programs', items: [
-                '2.1.3.1 Seminars on “I Am the Maker of a Radiant Nation”: Guidance for the entire period from resolving to have a child until birth.',
-                '2.1.3.2 Pre-conception residential training: Three-day special residential training camps for couples seeking noble, well-cultured progeny, plus short-term non-residential Garbha Sanskar and motherhood-education counseling sessions.',
-                '2.1.3.3 Prenatal nurturing (Garbha Sanskar): Mental and intellectual training of the unborn child from the sixth week of conception to birth through scientific and spiritual methods.',
-                '2.1.3.4 Strengthening the family environment: Creating a positive, joyful, and sattvic environment suited to parents and the unborn child.',
-                '2.1.3.5 Three-day residential training camps (Nivasi Prashikshan Varg).',
-                '2.1.3.6 Matrushakti awakening programs.',
-                '2.1.3.7 Family-based entrepreneurship and economic self-reliance training.',
-                '2.1.3.8 Parenting innovations (keeping the 21st century in mind).'
-              ]}
-            ]
-          },
-          {
-            code: '2.2',
-            title: 'Parivar Gurukul Project',
-            sections: [
-              { heading: 'Key Pillars', items: [
-                '2.2.1 Training Age Limit (Birth to School Entry): Encompasses comprehensive training from birth until formal schooling age.',
-                '2.2.2 Second Stage of Progeny Elevation (Family as Gurukul): Gives the family the form of a Gurukul, blending affection, discipline, cooperation, and sacrifice.',
-                '2.2.3 Awakening and Purity of the Fourteen Senses: Focuses on awakening, purity, and holistic development of the child’s 14 senses during this sensitive stage.',
-                '2.2.4 Proper Guidance for Emotional Development: Alongside mental and intellectual growth, guiding emotional development in the right direction is vital in this age group.'
-              ]}
-            ]
-          },
-          {
-            code: '2.3',
-            title: 'Niramaya Jeevan Project',
-            sections: [
-              { heading: '2.3.1 Concept & 2.3.2 Objective', items: [
-                '2.3.1 Concept: “Shariram adyam khalu dharmasadhanam” — The body is the foremost instrument for fulfilling all duties.',
-                '2.3.2 Objective: Spread Ayurveda-based healthy Niramayata (freedom from illness) and a balanced lifestyle, building societal awareness and strengthening health through home-cooked food.'
-              ]},
-              { heading: '2.3.3 Key Activities', items: [
-                '2.3.3.1 Health awareness campaigns.',
-                '2.3.3.2 Anandshala (joy/wellness spaces) and health camps.',
-                '2.3.3.3 Health studies and research projects in Ayurveda and wellness.',
-                '2.3.3.4 Simple booklets on daily (Dincharya) and seasonal (Ritucharya) regimens, plus Aahar-Vihar (diet and conduct) seminars and workshops.',
-                '2.3.3.5 Monthly health dialogues with Ayurveda colleges and local vaidyas.',
-                '2.3.3.6 Special camps for mothers on pregnancy, breastfeeding, and infant nutrition, along with family health-pledge campaigns (diet, sleep, yoga, screen time).'
-              ]}
-            ]
-          },
-          {
-            code: '2.4',
-            title: 'Pancha Parivartan: Kutumb Prabodhan',
-            sections: [
-              { heading: 'Overview', items: ['Among the five major societal transformations (Kutumb Prabodhan, social harmony, environmental conservation, civic duty, and self-awareness), strengthening Kutumb Prabodhan (family awakening) falls under the Women’s Wing.'] },
-              { heading: '2.4.1 Objectives', items: [
-                '2.4.1.1 Sustain values, dialogue, social harmony, and moral unity within the family.',
-                '2.4.1.2 Empower motherhood as the pivot of the family to transmit cultural values across generations.'
-              ]},
-              { heading: '2.4.2 Key Activities', items: [
-                '2.4.2.1 Mother conferences (Matru Sammelans) connecting mothers with their guiding and value-shaping role.',
-                '2.4.2.2 Family conferences (Kutumb Sammelans).',
-                '2.4.2.3 Promoting dialogue and unity within families.',
-                '2.4.2.4 Protecting and spreading family values.'
-              ]}
-            ]
-          },
-          {
-            code: '2.5',
-            title: 'Women’s Research Project',
-            sections: [
-              { heading: '2.5.1 Objectives', items: [
-                '2.5.1.1 Develop a research perspective rooted in the Indian view of woman—establishing her not merely as an object of study, but as a seer (drashta).',
-                '2.5.1.2 Ideological discourse (Western vs. Indian): Western concepts are largely dualistic (viewing men and women as opposing or separate), whereas the Indian Sanatan concept proclaims non-duality (Advaita / Ardhanarishvara—complete unity and harmony of Shiva and Shakti).',
-                '2.5.1.3 Encourage researchers—both women and men—to pursue women-related research grounded in this equitable Indian philosophical lens.'
-              ]},
-              { heading: '2.5.2 Key Activities', items: [
-                '2.5.2.1 Indian concept of womanhood.',
-                '2.5.2.2 Study of ideal families.',
-                '2.5.2.3 Studies on motherhood and lifestyle.',
-                '2.5.2.4 Value-based society building.',
-                '2.5.2.5 Women’s contributions to economy, management, and social life.',
-                '2.5.2.6 Developing women-centered research methodology: an indigenous approach to understanding women’s experiences, leadership, and decisions in Indian families and society.',
-                '2.5.2.7 Studies across six dimensions:',
-                '1. Educational: Retention in girls’ education, participation in science/tech, first-generation learner mothers.',
-                '2. Cultural: Women’s role in transmitting values through fasts, festivals, and folk songs.',
-                '3. Social: Shifting roles from joint to nuclear families; work-life balance.',
-                '4. Psychological: Motherhood, adolescence, mental health, inner strength, resilience.',
-                '5. Economic: Self-help groups, Lakhpati Didi to entrepreneurship, unorganized-sector women workers, property rights.',
-                '6. Spiritual: Sadhika tradition from Bhakti to modern times; inner empowerment via yoga and meditation.',
-                '2.5.2.8 Study of ideal families, motherhood, and value-based society building.',
-                '2.5.2.9 Conducting research projects.',
-                '2.5.2.10 Mentoring researchers.',
-                '2.5.2.11 Research papers, seminars, and publications.',
-                '2.5.2.12 At least two women-centered research projects are mandatory in every Prant (region/state unit).'
-              ]}
-            ]
-          },
-          {
-            code: '2.6',
-            title: 'Kinnar Vikas Project',
-            sections: [
-              { heading: '2.6.1 Objective', items: ['Spread an all-inclusive vision for dignified education and development across every section of society, specifically enabling the transgender (Kinnar) community to access dignified life and education as an integral part of society.'] },
-              { heading: '2.6.2 Key Activities', items: [
-                '2.6.2.1 Mainstreaming through education.',
-                '2.6.2.2 Building positive awareness in society.',
-                '2.6.2.3 Creating sensitive environments in educational institutions.',
-                '2.6.2.4 Inclusive participation in the Women’s Wing and other departments.'
-              ]}
-            ]
-          },
-          {
-            code: '2.7',
-            title: '“Women-Centered Curriculum and Study Material Development Project”',
-            sections: [
-              { heading: '2.7.1–2.7.2 Concept & Objective', items: [
-                'Take research into the classroom through practical, life-useful certificates, short-term courses, and study modules tied to women’s lives, needs, and leadership.'
-              ]},
-              { heading: '2.7.3 Proposed Curriculum Framework (Six Dimensions)', items: [
-                '1. Educational: Effective motherhood and early childhood education, digital literacy, understanding governance.',
-                '2. Cultural: Women in Indian knowledge traditions; value education via folk art and music.',
-                '3. Social: Women’s leadership in Panchayati Raj, Kutumb Prabodhan, communication skills, Balika Panchayat training.',
-                '4. Psychological: Adolescent health education, stress management, positive parenting, psychology of Garbha Sanskar.',
-                '5. Economic: Financial literacy, SHG management, entrepreneurship development.',
-                '6. Spiritual: Yoga, meditation, self-awareness, inner power in Indian philosophy, work balance.'
-              ]},
-              { heading: '2.7.4 Implementation', items: [
-                '2.7.4.1 Develop distance-education courses with open universities.',
-                '2.7.4.2 Each module will be 15–30 hours (in local languages, with audio-visual material and workbooks).',
-                '2.7.4.3 Special cohorts for Anganwadi workers, ASHA workers, women sarpanches, and Balika Panchayat members.',
-                '2.7.4.4 Outreach via Parivartan Radio and Mandals.'
-              ]}
-            ]
-          }
-        ],
-        structure: {
-          title: '1. Organisational Structure & Stage of Work Expansion',
-          orgItems: [
-            '1.1 Province (Prant) level: A provincial team (toli) of at least five members.',
-            '1.2 District level: A district team of at least five members in every district.'
-          ],
-          stagesTitle: 'Stage of Work Expansion',
-          stages: [
-            'Stage 1: Women’s Wing introductory session (duration: approximately 1.5 to 2 hours).',
-            'Stage 2: Women’s Wing introductory class (minimum three sessions).',
-            'Stage 3: Training camp (project-based residential or non-residential training camp).'
-          ]
-        },
-        responsibilities: {
-          title: 'प्रांत महिला प्रमुख एवं सह-प्रमुख के दायित्व',
-          items: [
-            'प्रांत स्तर पर टोली का गठन एवं सुदृढ़ीकरण करना।',
-            'मार्गदर्शिका का अध्ययन कर वार्षिक कार्ययोजना तैयार करना।',
-            'जिला स्तर पर कार्य विस्तार हेतु प्रतिमाह न्यूनतम चार दिन प्रवास करना।',
-            'कार्यक्रमों एवं गतिविधियों का नियमित वृत्त तैयार करना।',
-            'मार्गदर्शिका में उल्लिखित योजनाओं एवं परियोजनाओं का क्रियान्वयन सुनिश्चित करना।',
-            'नए कार्यकर्ताओं का निर्माण एवं मंडल संचालन हेतु प्रेरित करना।',
-            'प्रांत एवं राष्ट्रीय स्तर पर प्राप्त निर्देशों का प्रभावी अनुपालन करना।',
-            'महिला गतिविधि के उद्देश्यों की पूर्ति के लिए सतत कार्य करना।',
-            'प्रांत टोली के प्रत्येक सदस्य को निर्धारित कार्य सौंपते हुए उनके प्रवास की योजना भी बनाना।',
-            'प्रत्येक माह गतिविधि की प्रांत टोली की एकदिवसीय बैठक का सफलतापूर्वक संचालन करना।',
-            'जिला स्तर पर कार्यरत कार्यकर्ताओं की बड़ी प्रांत बैठक वर्ष में न्यूनतम दो बार आयोजित करना।',
-            'अपनी गतिविधि के कार्यकर्ताओं और रुचि रखने वाले बंधु-भगिनियों के लिए अधिकतम मंडल (साप्ताहिक अध्ययन केंद्र) चलाना।',
-            'अपनी गतिविधि का वार्षिक अर्थ-संकल्प पत्र (Budget) तैयार करना तथा इसके लिए आवश्यक निधि संकलन की योजना बनाना।',
-            'अपेक्षित अखिल भारतीय अभ्यास वर्गों और बैठकों में अनिवार्य रूप से उपस्थित रहना।'
-          ]
-        },
-        minAnnual: {
-          title: 'Minimum Annual Tasks',
-          items: [
-            '1. Organise a two-day study camp of the Women’s Activity at the province level.',
-            '2. Organise at least one national seminar on a women-related subject.',
-            '3. Hold a regular monthly meeting of the provincial team.',
-            '4. Tour different districts for at least four days every month.',
-            '5. Run at least one Mandal at the provincial centre.',
-            '6. Prepare reports of all programmes and send them on time.'
-          ]
-        },
-        specialTasks: {
-          title: '3. Special Initiatives',
-          items: [
-            { code: '1', name: 'Women Speakers Directory', desc: 'Compile and maintain contact with women activists, academics, and specialists as speakers.' },
-            { code: '2', name: 'Targeted Outreach', desc: 'Connect with authors, academics, entrepreneurs, doctors, lawyers, scientists, and other distinguished women to introduce them to BSM and the Women’s Wing.' },
-            { code: '3', name: 'Publications', desc: 'Publish books, booklets, and study materials on women’s topics.' },
-            { code: '4', name: 'Youth Research Encouragement', desc: 'Encourage and support young women researchers.' },
-            { code: '5', name: 'Surveys & Policy Support', desc: 'Conduct surveys/studies, publish analytical reports, and contribute constructively to education and social policy.' },
-            { code: '6', name: 'Curriculum Development Cell', desc: 'Form a group of 3–5 women academics in each Prant to propose new women-centered modules to the national team based on local needs.' },
-            { code: '7', name: 'Indian Value-Based Lifestyle', desc: 'Build awareness of Indian culture, tradition, moral values, duty, and family-centered living; promote healthy, value-rich lifestyles through yoga, Ayurveda, nature conservation, balance, and Indian knowledge traditions.' }
-          ]
-        },
-        classification: {
-          title: 'Classification of Provinces (Organisational)',
-          headers: ['Category', 'Description'],
-          rows: [
-            ['A+', '1. Prant-level wing team (min. 5 members: Pramukh, Sah-Pramukh + 3)\n2. Teams in all districts (min. 5 members each)\n3. At least 1 wing Mandal in every district of the Prant\n4. Regular conduct of central minimum programs + at least 1 special event\n5. 100 memberships (annual)'],
-            ['A', '1. Prant-level wing team (min. 5 members)\n2. Teams in 50% of districts (min. 5 members each)\n3. At least 1 wing Mandal in 50% of districts\n4. Regular conduct of all central minimum programs\n5. 50 memberships (annual)'],
-            ['B', '1. Prant-level wing team (min. 5 members)\n2. Teams in 25% of districts (min. 5 members each)\n3. At least 1 wing Mandal in 25% of districts\n4. Regular conduct of all central minimum programs\n5. 50 memberships (annual)'],
-            ['C', '1. Prant-level wing team (min. 5 members)\n2. Teams in 25% of districts (min. 5 members each)\n3. At least 1 wing Mandal in 25% of districts\n4. Regular conduct of at least 1 central minimum program\n5. 25 memberships (annual)'],
-            ['D', '1. Prant-level Pramukh and Sah-Pramukh']
-          ]
-        },
-        evaluation: {
-          title: '3. Evaluation (Academic)',
-          headers: ['Category', 'Description'],
-          rows: [
-            ['Excellent (Atyuttam)', 'Regular holding of the minimum programmes given by the Centre in all districts, and at least one special programme at the provincial centre.'],
-            ['Good (Uttam)', 'All minimum programmes held in 50% of districts, and at least one special programme at the provincial centre.'],
-            ['Average (Sadharan)', 'Minimum programmes held in 25% of districts.'],
-            ['Below Average (Atisadharan)', 'Any two programmes in a year at the provincial centre.']
-          ]
-        }
-      },
       hi: {
         ui: {
           nav_home: 'मुख्य पृष्ठ',
@@ -1226,7 +793,7 @@
             { code: '2.4', text: 'बालकों की शिक्षा की पूर्व तैयारी में माताओं की सक्रिय एवं सजग भूमिका सुनिश्चित करना।' },
             { code: '2.5', text: 'समाज की बिखरी हुई मातृशक्ति को संगठित कर एक मंच पर लाना और राष्ट्र निर्माण में उनका योगदान सुनिश्चित करना।' },
             { code: '2.6', text: 'परिवार, समाज एवं शिक्षा के क्षेत्र में भारतीय जीवन-दृष्टि पर आधारित सकारात्मक वातावरण का निर्माण करना।' },
-            { code: '2.7', text: 'महिला-केंद्रित अभ्यासक्रम (Study Modules) तैयार करना।' },
+            { code: '2.7', text: 'महिला-केंद्रित अभ्यासक्रम तैयार करना।' },
             { code: '2.8', text: 'महिला-केंद्रित शोध-अनुसंधान करना।' },
             { code: '2.9', text: 'परिवार को सहभागी संस्था बनाना तथा उसमें माता एवं पिता दोनों की भूमिका को स्पष्ट करना।' },
             { code: '2.10', text: 'एकल अभिभावकों के लिए विशेष प्रशिक्षण और मार्गदर्शन की व्यवस्था करना।' },
@@ -1236,7 +803,7 @@
             { code: '2.14', text: 'प्रौद्योगिकी अनुकूलन, तकनीकी उपकरणों एवं डिजिटल तौर-तरीकों को अपने दैनिक जीवन, कार्यक्षेत्र और समाज में अपनाने हेतु जागरूक करना।' },
             { code: '2.15', text: 'राष्ट्र-केंद्रित मानसिकता का पोषण करते हुए वैश्विक दृष्टिकोण अर्थात् "विश्वमित्र" भाव का सृजन करना।' },
             { code: '2.16', text: 'मूल्य-आधारित भारतीय जीवनशैली को प्रोत्साहन देना।' },
-            { code: '2.17', text: 'एक सुखी, संगठित और प्रगतिशील परिवार के लिए विज़न (Vision), मिशन (Mission) और वार्षिक लक्ष्य (Annual Goals) निर्धारित करने हेतु प्रेरित करना।' },
+            { code: '2.17', text: 'एक सुखी, संगठित और प्रगतिशील परिवार के लिए विज़न, मिशन और वार्षिक लक्ष्य निर्धारित करने हेतु प्रेरित करना।' },
             { code: '2.18', text: 'महिलाओं को सफल उद्यमी बनाने में सहयोग प्रदान करना।' }
           ]
         },
@@ -1250,9 +817,9 @@
               { heading: '2.1.2 प्रमुख विषय', items: ['2.1.2.1 दशेंद्रिय विकास', '2.1.2.2 संस्कार एवं सद्गुण निर्माण', '2.1.2.3 शिक्षा की पूर्व तैयारी', '2.1.2.4 आदर्श जीवन मूल्यों का संवर्धन'] },
               { heading: '2.1.3 कार्यक्रम', items: [
                 '2.1.3.1 "मैं तेजस्वी राष्ट्र की निर्मात्री" विषयक संगोष्ठियाँ: संतान प्राप्ति का दृढ़ संकल्प लेने से लेकर शिशु के जन्म तक की संपूर्ण कालावधि का मार्गदर्शन।',
-                '2.1.3.2 गर्भधारण पूर्व आवासीय प्रशिक्षण: श्रेष्ठ और सुसंस्कृत संतान प्राप्ति के इच्छुक दंपतियों के लिए तीन दिवसीय विशेष आवासीय प्रशिक्षण शिविर का आयोजन तथा अल्पावधि के अनिवासी गर्भसंस्कार एवं मातृत्व-शिक्षा परामर्श सत्र (Counselling Sessions)।',
+                '2.1.3.2 गर्भधारण पूर्व आवासीय प्रशिक्षण: श्रेष्ठ और सुसंस्कृत संतान प्राप्ति के इच्छुक दंपतियों के लिए तीन दिवसीय विशेष आवासीय प्रशिक्षण शिविर का आयोजन तथा अल्पावधि के अनिवासी गर्भसंस्कार एवं मातृत्व-शिक्षा परामर्श सत्र (परामर्श सत्र)।',
                 '2.1.3.3 गर्भावस्थाकालीन शिशु संस्कार (गर्भसंस्कार): गर्भधारण के छठे सप्ताह से लेकर जन्म तक विभिन्न वैज्ञानिक एवं आध्यात्मिक पद्धतियों द्वारा गर्भस्थ शिशु का मानसिक व बौद्धिक प्रशिक्षण।',
-                '2.1.3.4 पारिवारिक परिवेश का सुदृढ़ीकरण: इस पूरी कालावधि में माता-पिता और होने वाले शिशु के अनुकूल एक सकारात्मक, आनंदमय और सात्विक पारिवारिक पारिस्थितिकी (Environment) का निर्माण।',
+                '2.1.3.4 पारिवारिक परिवेश का सुदृढ़ीकरण: इस पूरी कालावधि में माता-पिता और होने वाले शिशु के अनुकूल एक सकारात्मक, आनंदमय और सात्विक पारिवारिक पारिस्थितिकी (पर्यावरण) का निर्माण।',
                 '2.1.3.5 तीन दिवसीय निवासी प्रशिक्षण वर्ग।',
                 '2.1.3.6 मातृशक्ति जागरण कार्यक्रम।',
                 '2.1.3.7 परिवार-आधारित उद्यमिता एवं आर्थिक आत्मनिर्भरता प्रशिक्षण।',
@@ -1268,7 +835,7 @@
                 '2.2.1 प्रशिक्षण की आयु-सीमा (जन्म से विद्यालय प्रवेश तक): इस कालावधि में शिशु के जन्म से लेकर उसके औपचारिक विद्यालय जाने की आयु तक के संपूर्ण प्रशिक्षण का समावेश किया गया है।',
                 '2.2.2 संतानोत्कर्ष का द्वितीय चरण (परिवार बने गुरुकुल): श्रेष्ठ संतान निर्माण की दिशा में यह दूसरा महत्वपूर्ण चरण है। इस उद्देश्य की पूर्ति हेतु परिवार को एक "गुरुकुल" का स्वरूप देना होता है, जहाँ आत्मीयता, अनुशासन, सहयोग और त्याग का अनूठा समन्वय देखने को मिलता है।',
                 '2.2.3 चतुर्दश इंद्रियों का प्रबोधन व शुचिता: इस संवेदनशील कालावधि में बच्चे की 14 इंद्रियों के प्रबोधन, शुचिता और समग्र विकास पर विशेष ध्यान केंद्रित किया जाता है।',
-                '2.2.4 भावनात्मक विकास का उचित मार्गदर्शन: इस आयु-वर्ग में बच्चे के मानसिक और बौद्धिक विकास के साथ-साथ मुख्य रूप से उसके भावनात्मक (Emotional) विकास को सही दिशा देना सर्वाधिक आवश्यक होता है।'
+                '2.2.4 भावनात्मक विकास का उचित मार्गदर्शन: इस आयु-वर्ग में बच्चे के मानसिक और बौद्धिक विकास के साथ-साथ मुख्य रूप से उसके भावनात्मक (भावनात्मक) विकास को सही दिशा देना सर्वाधिक आवश्यक होता है।'
               ]}
             ]
           },
@@ -1285,7 +852,7 @@
               { heading: 'प्रमुख कार्य', items: [
                 'स्वास्थ्य जागरण अभियान।',
                 'आनंदशाला एवं स्वास्थ्य शिविर।',
-                'स्वास्थ्य विषयक अध्ययन एवं शोध प्रकल्प: आयुर्वेद एवं स्वास्थ्य से जुड़े शोध प्रकल्पों (Research Projects) को बढ़ावा देना।',
+                'स्वास्थ्य विषयक अध्ययन एवं शोध प्रकल्प: आयुर्वेद एवं स्वास्थ्य से जुड़े शोध प्रकल्पों (शोध प्रकल्प) को बढ़ावा देना।',
                 'दिनचर्या एवं ऋतुचर्या पर सरल पुस्तिका तथा "आहार-विहार" संगोष्ठियाँ एवं कार्यशालाएँ।',
                 'आयुर्वेद महाविद्यालयों एवं स्थानीय वैद्यों के साथ मासिक स्वास्थ्य संवाद।',
                 'गर्भावस्था, स्तनपान एवं शिशु-पोषण पर माताओं हेतु विशेष शिविर तथा परिवार-आधारित स्वास्थ्य-संकल्प अभियान (भोजन, निद्रा, योग, स्क्रीन-समय)।'
@@ -1400,7 +967,7 @@
             '2.10 प्रत्येक माह गतिविधि की प्रांत टोली की एकदिवसीय बैठक का सफलतापूर्वक संचालन करना।',
             '2.11 जिला स्तर पर कार्यरत कार्यकर्ताओं की बड़ी प्रांत बैठक वर्ष में न्यूनतम दो बार आयोजित करना।',
             '2.12 अपनी गतिविधि के कार्यकर्ताओं और रुचि रखने वाले बंधु-भगिनियों के लिए अधिकतम मंडल (साप्ताहिक अध्ययन केंद्र) चलाना।',
-            '2.13 अपनी गतिविधि का वार्षिक अर्थ-संकल्प पत्र (Budget) तैयार करना तथा इसके लिए आवश्यक निधि संकलन की योजना बनाना।',
+            '2.13 अपनी गतिविधि का वार्षिक अर्थ-संकल्प पत्र तैयार करना तथा इसके लिए आवश्यक निधि संकलन की योजना बनाना।',
             '2.14 अपेक्षित अखिल भारतीय अभ्यास वर्गों और बैठकों में अनिवार्य रूप से उपस्थित रहना।'
           ]
         },
@@ -1448,309 +1015,15 @@
             ['अतिसाधारण', 'प्रांत केंद्र में वर्ष में कोई दो कार्यक्रम।']
           ]
         }
-      },
-      gu: {
-        ui: {
-          nav_home: 'મુખ્ય પૃષ્ઠ',
-          nav_about: 'પરિચય',
-          nav_about_intro: 'વૈચારિક પૃષ્ઠભૂમિ',
-          nav_about_objectives: 'ઉદ્દેશ્યો અને લક્ષ્યો',
-          nav_about_officers: 'અખિલ ભારતીય ટોળી',
-          nav_about_framework: 'પ્રાંત વર્ગીકરણ',
-          nav_worldview: 'પ્રમુખ પરિયોજનાઓ',
-          nav_worldview_overview: '1. ભારતીય દૃષ્ટિ',
-          nav_worldview_concepts: '2. પ્રમુખ પરિયોજનાઓ',
-          nav_worldview_eval: '3. મૂલ્યાંકન (શૈક્ષણિક)',
-          nav_org: 'સંગઠન',
-          nav_org_structure: 'સંરચના અને વિસ્તાર તબક્કા',
-          nav_org_resp: 'પ્રમુખ અને સહ-પ્રમુખના દાયિત્વ',
-          nav_org_special: 'વિશેષ કાર્યો',
-          nav_org_committee: 'કારોબારી સમિતિ',
-          nav_org_min_annual: 'ન્યૂનતમ વાર્ષિક કાર્યો',
-          nav_events: 'કાર્યક્રમો',
-          nav_events_past: 'પૂર્વ કાર્યક્રમો (ડ્રાઇવ લિંક)',
-          nav_events_future: 'આગામી કાર્યક્રમો અને સૂચનાઓ',
-          nav_gallery: 'ચિત્ર ગેલેરી',
-          nav_others: 'અન્ય',
-          nav_others_geet: 'સંગઠન ગીત',
-          nav_others_articles: 'વિચાર-લેખ',
-          nav_others_news: 'સમાચાર અપડેટ',
-          nav_others_press: 'પ્રેસ વિજ્ઞપ્તિ',
-          nav_members: 'સભ્યો',
-          nav_join: 'અમારી સાથે જોડાઓ',
-          nav_login: 'લૉગિન',
-          nav_admin_dashboard: 'એડમિન ડેશબોર્ડ',
-          notice_badge: 'સમાચાર',
-          view_all: 'બધું જુઓ',
-          footer_desc: 'મહિલા ગતિવિધિ • કાર્યકર્તા માર્ગદર્શિકા • યુગાબ્દ 5128 (2026). સંસ્કારયુક્ત, શિક્ષિત, સ્વસ્થ અને સંગઠિત સમાજના નિર્માણ માટે માતૃશક્તિનું જાગરણ.',
-          footer_quick: 'ત્વરિત લિંક્સ',
-          footer_contact: 'કેન્દ્રીય કાર્યાલયો',
-          join_modal_title: 'મહિલા ગતિવિધિ સાથે જોડાઓ — ભારતીય શિક્ષણ મંડળ',
-          hero_badge: 'યુગાબ્દ 5128 (2026) • કાર્યકર્તા માર્ગદર્શિકા',
-          hero_title: 'મહિલા ગતિવિધિ',
-          hero_sub: 'ભારતીય શિક્ષણ મંડળ',
-          hero_tagline: 'માતૃશક્તિના સંગઠન, જાગરણ અને સશક્ત સહભાગિતા દ્વારા સંસ્કારયુક્ત, શિક્ષિત, સ્વસ્થ અને સંગઠિત રાષ્ટ્રનું નિર્માણ.',
-          cta_learn: 'વૈચારિક પૃષ્ઠભૂમિ',
-          cta_objectives: 'ઉદ્દેશ્યો અને લક્ષ્યો',
-          cta_events: 'આગામી કાર્યક્રમો અને સૂચનાઓ',
-          dhyeya_label: 'ધ્યેય વાક્ય',
-          dhyeya_text: 'ભારતીય શિક્ષણ મંડળ અનુસંધાન, પ્રબોધન, પ્રશિક્ષણ, પ્રકાશન અને સંગઠનના માધ્યમથી સંપૂર્ણ શિક્ષણ વ્યવસ્થાની નીતિ, અભ્યાસક્રમ અને કાર્યપદ્ધતિમાં ભારતીયતાના સમાવેશ દ્વારા રાષ્ટ્રીય પુનરુત્થાન માટે સમર્પિત છે.',
-          sloka_title: 'ધ્યેય શ્લોક',
-          sloka_meaning: 'અર્થ: કર્મ તે જ છે જે બંધનનું કારણ ન બને, વિદ્યા તે જ છે જે મુક્ત કરે. અન્ય સર્વ કર્મો કેવળ પરિશ્રમ અને અન્ય વિદ્યાઓ માત્ર શિલ્પ-કૌશલ્ય છે.',
-          prarthana_title: 'પ્રાર્થના',
-          prarthana_meaning: 'અર્થ: હે ભગવન્! અમારી આ પ્રાર્થના પૂર્ણ થાય કે જીવનમાં સમાજ, રાષ્ટ્ર અને પ્રકૃતિ પાસેથી આપણે જેટલું મેળવ્યું છે, તેનાથી વધુ કૃતજ્ઞતા અને સમર્પણ સાથે પરત કરી શકીએ.',
-          kalyan_title: 'કલ્યાણ મંત્ર',
-          kalyan_meaning: 'અર્થ: સર્વ સુખી થાઓ, સર્વ નિરોગી રહો, સર્વ મંગળમય ઘટનાઓના સાક્ષી બનો અને કોઈને પણ દુઃખનો ભાગી ન બનવું પડે.',
-          prants_heading: 'સમગ્ર ભારતમાં પ્રાંત અને સક્રિય સંગઠનાત્મક વિસ્તાર',
-          prants_sub: 'સમગ્ર ભારતમાં પ્રાંત અને જિલ્લા સ્તરે મહિલા ગતિવિધિ ટોળીનું સંગઠનાત્મક માળખું.',
-          kpi_prants: 'કુલ પ્રાંત',
-          kpi_active: 'સક્રિય પ્રાંત',
-          kpi_mandals: 'સક્રિય મંડળ',
-          prants_search: 'પ્રાંત, ક્ષેત્ર, પ્રમુખ અથવા ઉપ-પ્રમુખના નામથી શોધો...',
-          notice_fallback: 'મહિલા ગતિવિધિ • કાર્યકર્તા માર્ગદર્શિકા • યુગાબ્દ 5128 (2026)',
-          future_events_heading: 'આગામી કાર્યક્રમો અને સૂચનાઓ',
-          future_events_sub: 'આગામી આયોજનો',
-          future_events_empty: 'હાલમાં કોઈ આગામી સૂચના ઉપલબ્ધ નથી.',
-          past_events_heading: 'પૂર્વ કાર્યક્રમો',
-          past_events_sub: 'સંગ્રહ અને ચિત્ર ભંડાર',
-          past_events_drive_btn: 'ગૂગલ ડ્રાઇવ ફોટો',
-          officers_eyebrow: 'મહિલા ગતિવિધિ • ભારતીય શિક્ષણ મંડળ',
-          officers_sub: 'સમગ્ર ભારતમાં મહિલા ગતિવિધિનું માર્ગદર્શન કરતું રાષ્ટ્રીય અને પ્રાંતીય નેતૃત્વ.',
-          committee_eyebrow: 'મહિલા ગતિવિધિ',
-          committee_heading: 'કારોબારી સમિતિ',
-          gallery_eyebrow: 'પ્રમુખ ઝલક',
-          gallery_heading: 'ચિત્ર ગેલેરી',
-          toast_join_submitted: 'આભાર! તમારી અમારી સાથે જોડાવાની અરજી મહિલા ગતિવિધિને મળી ગઈ છે.',
-          toast_admin_signin: 'મહિલા ગતિવિધિ એડમિન પેનલમાં સફળતાપૂર્વક લૉગિન થયું.',
-          toast_admin_logout: 'એડમિન પેનલમાંથી સફળતાપૂર્વક લૉગઆઉટ થયું.',
-          toast_admin_invalid: 'અમાન્ય વિગતો. કૃપા કરીને અધિકૃત એડમિન ઈમેલ અને પાસવર્ડ તપાસો.',
-          toast_join_read: 'અરજીને વાંચેલી તરીકે ચિહ્નિત કરવામાં આવી.',
-          toast_prant_moved: '{name} ને સ્થાન #{pos} પર ખસેડવામાં આવ્યું.',
-          toast_prant_sorted: 'બધા પ્રાંતોને મૂળાક્ષરોના ક્રમમાં ગોઠવવામાં આવ્યા.',
-          toast_prant_deleted: 'પ્રાંત કાર્ડ દૂર કરવામાં આવ્યું.',
-          toast_prant_updated: 'પ્રાંત કાર્ડ સફળતાપૂર્વક અપડેટ થયું.',
-          toast_ec_saved: 'કારોબારી સમિતિના સભ્યની વિગત સાચવવામાં આવી.',
-          toast_ec_deleted: 'સમિતિના સભ્યને દૂર કરવામાં આવ્યા.',
-          toast_fe_added: 'આગામી કાર્યક્રમ અને સૂચના પ્રકાશિત કરવામાં આવી.',
-          toast_fe_deleted: 'આગામી કાર્યક્રમ દૂર કરવામાં આવ્યો.',
-          toast_pe_added: 'પૂર્વ કાર્યક્રમ ઉમેરવામાં આવ્યો.',
-          toast_pe_deleted: 'પૂર્વ કાર્યક્રમ દૂર કરવામાં આવ્યો.',
-          toast_gal_added: 'ચિત્ર ગેલેરીમાં ફોટો ઉમેરવામાં આવ્યો.',
-          toast_gal_deleted: 'ચિત્ર ગેલેરીમાંથી ફોટો દૂર કરવામાં આવ્યો.',
-          toast_mem_added: 'સભ્ય ડિરેક્ટરીમાં નામ ઉમેરવામાં આવ્યું.',
-          toast_mem_deleted: 'સભ્ય ડિરેક્ટરીમાંથી નામ દૂર કરવામાં આવ્યું.'
-        },
-        intro: {
-          subtitle: 'મહિલા ગતિવિધિ • કાર્યકર્તા માર્ગદર્શિકા • યુગાબ્દ 5128 (2026)',
-          title: 'વૈચારિક પૃષ્ઠભૂમિ',
-          worldviewTitle: '1. ભારતીય દૃષ્ટિ',
-          paragraphs: [
-            'ભારતીય સંસ્કૃતિમાં નારીને સૃષ્ટિની આધારશક્તિ અને સમાજ-જીવનની પ્રેરક શક્તિ માનવામાં આવી છે. વેદોથી લઈને આધુનિક કાળ સુધી ભારતીય ચિંતનમાં નારીને માત્ર પરિવારની ધરી જ નહીં, પરંતુ સંસ્કૃતિ, જ્ઞાન, કરુણા અને સર્જનની સંવાહક તરીકે પ્રતિષ્ઠા પ્રાપ્ત છે.',
-            'ભારતીય પરંપરામાં શક્તિ, સમૃદ્ધિ અને જ્ઞાનની અધિષ્ઠાત્રી દેવીઓ — મા દુર્ગા, મા લક્ષ્મી અને મા સરસ્વતી — નારી શક્તિના વિવિધ આયામોનું પ્રતિનિધિત્વ કરે છે. વર્તમાન સમયમાં પણ ભારતીય મહિલાઓ પારિવારિક દાયિત્વોનું નિર્વહન કરતાં શિક્ષણ, વિજ્ઞાન, રાજનીતિ, વહીવટ, સંરક્ષણ, રમતગમત અને અંતરિક્ષ જેવા ક્ષેત્રોમાં ઉત્કૃષ્ટ નેતૃત્વ પૂરું પાડી રહી છે.',
-            'માતાને બાળકના પ્રથમ ગુરુ માનવામાં આવ્યા છે. બાળકના વ્યક્તિત્વ, ચરિત્ર, સંસ્કાર અને જીવન-મૂલ્યોનું બીજારોપણ પરિવારમાં જ થાય છે. નારી ગૃહસ્વામિની, સંસ્કારદાતા, માર્ગદર્શક તથા સમાજ-નિર્માણની પ્રમુખ શક્તિ છે. આ જ દૃષ્ટિથી ભારતીય શિક્ષણ મંડળની મહિલા ગતિવિધિ માતૃશક્તિના સંગઠન, જાગરણ અને સશક્ત સહભાગિતાનું કાર્ય કરે છે.'
-          ]
-        },
-        objectives: {
-          title: '2. ઉદ્દેશ્યો અને લક્ષ્યો',
-          intro: 'મહિલા ગતિવિધિના મુખ્ય ઉદ્દેશ્યો નીચે મુજબ છે—',
-          items: [
-            { code: '2.1', text: 'યુવક-યુવતીઓને સમયાનુકૂળ વિવાહ અને ગૃહસ્થાશ્રમના મહત્વથી પરિચિત કરાવવા.' },
-            { code: '2.2', text: 'ગર્ભ સંસ્કાર અને શ્રેષ્ઠ સંતતિ નિર્માણ માટે માતાઓને ભારતીય જ્ઞાન-પરંપરા અને વૈજ્ઞાનિક દૃષ્ટિ સાથે જોડવી.' },
-            { code: '2.3', text: 'શૈશવાવસ્થાથી કિશોરાગમન સુધી બાળકોના સર્વાંગી વિકાસમાં માતા-પિતાની સક્રિય સહભાગિતા સુનિશ્ચિત કરવી.' },
-            { code: '2.4', text: 'બાળકોના શિક્ષણની પૂર્વ તૈયારીમાં માતાઓની સક્રિય અને સજાગ ભૂમિકા સુનિશ્ચિત કરવી.' },
-            { code: '2.5', text: 'સમાજની વિખરાયેલી માતૃશક્તિને સંગઠિત કરી એક મંચ પર લાવવી અને રાષ્ટ્ર નિર્માણમાં તેમનું યોગદાન સુનિશ્ચિત કરવું.' },
-            { code: '2.6', text: 'પરિવાર, સમાજ અને શિક્ષણના ક્ષેત્રમાં ભારતીય જીવન-દૃષ્ટિ પર આધારિત સકારાત્મક વાતાવરણનું નિર્માણ કરવું.' },
-            { code: '2.7', text: 'મહિલા-કેન્દ્રિત અભ્યાસક્રમ (Study Modules) તૈયાર કરવા.' },
-            { code: '2.8', text: 'મહિલા-કેન્દ્રિત શોધ-અનુસંધાન કરવું.' },
-            { code: '2.9', text: 'પરિવારને સહભાગી સંસ્થા બનાવવી તથા તેમાં માતા અને પિતા બંનેની ભૂમિકા સ્પષ્ટ કરવી.' },
-            { code: '2.10', text: 'એકલ વાલીઓ (Single Parents) માટે વિશેષ પ્રશિક્ષણ અને માર્ગદર્શનની વ્યવસ્થા કરવી.' },
-            { code: '2.11', text: 'સમાજમાં વિશિષ્ટ અને ઉત્તમ કાર્ય કરી રહેલી મહિલાઓને મહિલા ગતિવિધિ સાથે જોડવી અને તેમની શક્તિ તથા સામર્થ્યનો સમાજ અને રાષ્ટ્ર માટે ઉપયોગ કરવો.' },
-            { code: '2.12', text: 'મહિલાઓને નાણાકીય સાક્ષરતા, ઉદ્યોગસાહસિકતા, નવીનતા અને સ્ટાર્ટઅપ સંસ્કૃતિ પ્રત્યે જાગૃત અને પ્રેરિત કરવી, જેથી તેઓ આર્થિક રીતે આત્મનિર્ભર બની રોજગાર સર્જન અને આર્થિક વિકાસમાં યોગદાન આપી શકે.' },
-            { code: '2.13', text: 'મહિલાઓમાં નેતૃત્વ ક્ષમતા, આત્મનિર્ભરતા અને સામાજિક ઉત્તરદાયિત્વની ભાવના વિકસાવતા ભારતીય નારીની જ્ઞાન અને સામાજિક યોગદાનની પરંપરાને સશક્ત બનાવવી.' },
-            { code: '2.14', text: 'ટેકનોલોજી અનુકૂલન, તકનીકી સાધનો અને ડિજિટલ પદ્ધતિઓને પોતાના દૈનિક જીવન, કાર્યક્ષેત્ર અને સમાજમાં અપનાવવા માટે જાગૃત કરવી.' },
-            { code: '2.15', text: 'રાષ્ટ્ર-કેન્દ્રિત માનસિકતાનું પોષણ કરતાં વૈશ્વિક દૃષ્ટિકોણ અર્થાત્ "વિશ્વમિત્ર" ભાવનું સર્જન કરવું.' },
-            { code: '2.16', text: 'મૂલ્ય-આધારિત ભારતીય જીવનશૈલીને પ્રોત્સાહન આપવું.' },
-            { code: '2.17', text: 'એક સુખી, સંગઠિત અને પ્રગતિશીલ પરિવાર માટે વિઝન (Vision), મિશન (Mission) અને વાર્ષિક લક્ષ્ય (Annual Goals) નિર્ધારિત કરવા પ્રેરિત કરવા.' },
-            { code: '2.18', text: 'મહિલાઓને સફળ ઉદ્યોગસાહસિક બનાવવામાં સહયોગ પ્રદાન કરવો.' }
-          ]
-        },
-        projectsTitle: '2. પ્રમુખ પરિયોજનાઓ (2.1 – 2.7)',
-        projects: [
-          {
-            code: '2.1',
-            title: 'શુભાંકુરમ્ પરિયોજના',
-            sections: [
-              { heading: '2.1.1 સંકલ્પના', items: ['ગર્ભાધાનના પ્રારંભિક કાળથી લઈને બાળકના શાળા-પ્રવેશ સુધીનો સમય તેના જીવનની આધારશિલા છે. આ કાળખંડમાં માતા જ બાળકના પ્રથમ ગુરુ હોય છે.'] },
-              { heading: '2.1.2 પ્રમુખ વિષયો', items: ['2.1.2.1 દશેન્દ્રિય વિકાસ', '2.1.2.2 સંસ્કાર અને સદ્ગુણ નિર્માણ', '2.1.2.3 શિક્ષણની પૂર્વ તૈયારી', '2.1.2.4 આદર્શ જીવન મૂલ્યોનું સંવર્ધન'] },
-              { heading: '2.1.3 કાર્યક્રમો', items: [
-                '2.1.3.1 "હું તેજસ્વી રાષ્ટ્રની નિર્માત્રી" વિષયક સંગોષ્ઠીઓ: સંતાન પ્રાપ્તિનો દૃઢ સંકલ્પ લેવાથી લઈને શિશુના જન્મ સુધીના સમગ્ર સમયગાળાનું માર્ગદર્શન.',
-                '2.1.3.2 ગર્ભધારણ પૂર્વ નિવાસી પ્રશિક્ષણ: શ્રેષ્ઠ અને સુસંસ્કૃત સંતાન પ્રાપ્તિના ઈચ્છુક દંપતીઓ માટે ત્રણ દિવસીય વિશેષ નિવાસી પ્રશિક્ષણ શિબિર અને અલ્પાવધિના અનિવાસી ગર્ભસંસ્કાર તથા માતૃત્વ-શિક્ષણ પરામર્શ સત્રો.',
-                '2.1.3.3 ગર્ભાવસ્થાકાલીન શિશુ સંસ્કાર (ગર્ભસંસ્કાર): ગર્ભધારણના છઠ્ઠા અઠવાડિયાથી જન્મ સુધી વિવિધ વૈજ્ઞાનિક અને આધ્યાત્મિક પદ્ધતિઓ દ્વારા ગર્ભસ્થ શિશુનું માનસિક અને બૌદ્ધિક પ્રશિક્ષણ.',
-                '2.1.3.4 પારિવારિક પરિવેશનું સુદૃઢીકરણ: આ સમગ્ર સમયગાળામાં માતા-પિતા અને આવનાર શિશુને અનુકૂળ સકારાત્મક, આનંદમય અને સાત્વિક પારિવારિક વાતાવરણનું નિર્માણ.',
-                '2.1.3.5 ત્રણ દિવસીય નિવાસી પ્રશિક્ષણ વર્ગ. | 2.1.3.6 માતૃશક્તિ જાગરણ કાર્યક્રમ. | 2.1.3.7 પરિવાર-આધારિત ઉદ્યોગસાહસિકતા અને આર્થિક આત્મનિર્ભરતા પ્રશિક્ષણ. | 2.1.3.8 બાળકોના ઉછેર સંબંધિત નવીનતા (21મી સદીને ધ્યાનમાં રાખીને).'
-              ]}
-            ]
-          },
-          {
-            code: '2.2',
-            title: 'પરિવાર ગુરુકુળ પરિયોજના',
-            sections: [
-              { heading: 'મુખ્ય મુદ્દાઓ', items: [
-                '2.2.1 પ્રશિક્ષણની વયમર્યાદા (જન્મથી વિદ્યાલય પ્રવેશ સુધી): શિશુના જન્મથી લઈને તેના ઔપચારિક શાળાએ જવાની ઉંમર સુધીના સંપૂર્ણ પ્રશિક્ષણનો સમાવેશ.',
-                '2.2.2 સંતાનોત્કર્ષનો દ્વિતીય તબક્કો (પરિવાર બને ગુરુકુળ): પરિવારને એક "ગુરુકુળ"નું સ્વરૂપ આપવું, જ્યાં આત્મીયતા, અનુશાસન, સહયોગ અને ત્યાગનો અનોખો સમન્વય જોવા મળે છે.',
-                '2.2.3 ચતુર્દશ ઇન્દ્રિયોનું પ્રબોધન અને શુચિતા: બાળકની 14 ઇન્દ્રિયોના પ્રબોધન, શુચિતા અને સમગ્ર વિકાસ પર વિશેષ ધ્યાન.',
-                '2.2.4 ભાવનાત્મક વિકાસનું યોગ્ય માર્ગદર્શન: માનસિક અને બૌદ્ધિક વિકાસની સાથે બાળકના ભાવનાત્મક વિકાસને સાચી દિશા આપવી.'
-              ]}
-            ]
-          },
-          {
-            code: '2.3',
-            title: 'નિરામય જીવન પરિયોજના',
-            sections: [
-              { heading: '2.3.1 સંકલ્પના અને 2.3.2 ઉદ્દેશ્ય', items: [
-                '2.3.1 સંકલ્પના: "શરીરમાદ્યં ખલુ ધર્મસાધનમ્" — શરીર સર્વ કર્તવ્યોના નિર્વહનનું પ્રથમ સાધન છે.',
-                '2.3.2 ઉદ્દેશ્ય: આયુર્વેદ આધારિત સ્વસ્થ "નિરામયતા" અને સંતુલિત જીવનશૈલીનો પ્રસાર કરવો તથા ઘરે બનેલા આહારથી સ્વાસ્થ્ય સુદૃઢ કરવું.'
-              ]},
-              { heading: '2.3.3 પ્રમુખ કાર્યો', items: [
-                '2.3.3.1 સ્વાસ્થ્ય જાગરણ અભિયાન. | 2.3.3.2 આનંદશાળા અને સ્વાસ્થ્ય શિબિર. | 2.3.3.3 આયુર્વેદ અને સ્વાસ્થ્ય સંબંધિત શોધ પ્રકલ્પો.',
-                '2.3.3.4 દિનચર્યા અને ઋતુચર્યા પર સરળ પુસ્તિકા તથા "આહાર-વિહાર" સંગોષ્ઠીઓ અને કાર્યશાળાઓ.',
-                '2.3.3.5 આયુર્વેદ મહાવિદ્યાલયો અને સ્થાનિક વૈદ્યો સાથે માસિક સ્વાસ્થ્ય સંવાદ.',
-                '2.3.3.6 ગર્ભાવસ્થા, સ્તનપાન અને શિશુ-પોષણ પર માતાઓ માટે વિશેષ શિબિર તથા પરિવાર-આધારિત સ્વાસ્થ્ય-સંકલ્પ અભિયાન (ભોજન, નિદ્રા, યોગ, સ્ક્રીન-સમય).'
-              ]}
-            ]
-          },
-          {
-            code: '2.4',
-            title: 'પંચ પરિવર્તન : કુટુંબ પ્રબોધન',
-            sections: [
-              { heading: 'ભૂમિકા', items: ['સમાજના પાંચ પ્રમુખ પરિવર્તનો (કુટુંબ પ્રબોધન, સામાજિક સમરસતા, પર્યાવરણ સંરક્ષણ, નાગરિક કર્તવ્ય અને સ્વનો બોધ) માંથી "કુટુંબ પ્રબોધન"ના સુદૃઢીકરણની જવાબદારી મહિલા ગતિવિધિ અંતર્ગત આવે છે.'] },
-              { heading: '2.4.1 ઉદ્દેશ્ય અને 2.4.2 પ્રમુખ કાર્યો', items: [
-                '2.4.1.1 પરિવારમાં સંસ્કાર, સંવાદ, સામાજિક સમરસતા અને નૈતિક એકતા જાળવી રાખવી. | 2.4.1.2 પરિવારની ધરી તરીકે માતૃશક્તિને સશક્ત કરવી.',
-                '2.4.2.1 માતૃ-સંમેલનોનું આયોજન | 2.4.2.2 કુટુંબ સંમેલનોનું આયોજન | 2.4.2.3 પરિવારમાં સંવાદ અને એકતાનું સંવર્ધન | 2.4.2.4 પારિવારિક મૂલ્યોનું સંરક્ષણ અને પ્રસાર.'
-              ]}
-            ]
-          },
-          {
-            code: '2.5',
-            title: 'મહિલા શોધ પરિયોજના',
-            sections: [
-              { heading: '2.5.1 ઉદ્દેશ્ય', items: [
-                '2.5.1.1 ભારતીય નારી-દૃષ્ટિ પર આધારિત મહિલા-કેન્દ્રિત શોધ દૃષ્ટિકોણ વિકસાવવો જે નારીને માત્ર વિષય નહીં પરંતુ દ્રષ્ટા તરીકે સ્થાપિત કરે.',
-                '2.5.1.2 પાશ્ચાત્ય "દ્વૈત" વિભાવનાથી ભિન્ન ભારતીય સનાતન "અદ્વૈત" (અર્ધનારીશ્વર — શિવ અને શક્તિની પૂર્ણ એકતા) ના આધારે શોધ.',
-                '2.5.1.3 મહિલા અને પુરુષ બંને વર્ગના શોધકર્તાઓને સ્ત્રી-વિષયક શોધ કાર્યો માટે પ્રોત્સાહિત કરવા. (2.5.2.12: દરેક પ્રાંતમાં ઓછામાં ઓછા બે મહિલા-કેન્દ્રિત શોધ પ્રકલ્પ અનિવાર્ય રહેશે.)'
-              ]},
-              { heading: '2.5.2.7 છ આયામો પર આધારિત અધ્યયન', items: [
-                '1. શૈક્ષણિક આયામ | 2. સાંસ્કૃતિક આયામ | 3. સામાજિક આયામ | 4. મનોવૈજ્ઞાનિક આયામ | 5. આર્થિક આયામ | 6. આધ્યાત્મિક આયામ.'
-              ]}
-            ]
-          },
-          {
-            code: '2.6',
-            title: 'કિન્નર વિકાસ પરિયોજના',
-            sections: [
-              { heading: '2.6.1 ઉદ્દેશ્ય અને 2.6.2 પ્રમુખ કાર્યો', items: [
-                'સમાજના દરેક વર્ગને સન્માનપૂર્વક શિક્ષણ અને વિકાસની તકો ઉપલબ્ધ કરાવવી તથા કિન્નર સમુદાયને ગરિમાપૂર્ણ જીવન અને સન્માનપૂર્વક શિક્ષણ પ્રાપ્ત થાય તે માટે કાર્ય કરવું.',
-                '2.6.2.1 શિક્ષણના માધ્યમથી મુખ્યધારા સાથે જોડાણ | 2.6.2.2 સમાજમાં સકારાત્મક જાગૃતિ | 2.6.2.3 શૈક્ષણિક સંસ્થાઓમાં સંવેદનશીલ વાતાવરણ | 2.6.2.4 મહિલા ગતિવિધિ અને અન્ય વિભાગોમાં સમાવેશી સહભાગિતા.'
-              ]}
-            ]
-          },
-          {
-            code: '2.7',
-            title: 'મહિલા-કેન્દ્રિત અભ્યાસક્રમ અને અધ્યયન સામગ્રી વિકાસ પરિયોજના',
-            sections: [
-              { heading: '2.7.1 સંકલ્પના, 2.7.3 છ આયામો અને 2.7.4 અમલીકરણ', items: [
-                'સંકલ્પના: શોધને વર્ગખંડ સુધી લઈ જવી — વ્યવહારુ અને જીવનોપયોગી પ્રમાણપત્ર તથા અલ્પાવધિ અભ્યાસક્રમો તૈયાર કરવા.',
-                'છ આયામો: 1. શૈક્ષણિક, 2. સાંસ્કૃતિક, 3. સામાજિક, 4. મનોવૈજ્ઞાનિક, 5. આર્થિક, 6. આધ્યાત્મિક આયામ.',
-                '2.7.4.1 મુક્ત વિશ્વવિદ્યાલયોના સહયોગથી દૂરસ્થ શિક્ષણ પદ્ધતિમાં અભ્યાસક્રમ | 2.7.4.2 દરેક ઘટક 15 થી 30 કલાકનો (સ્થાનિક ભાષામાં) | 2.7.4.3 આંગણવાડી કાર્યકર્તા, આશા બહેન, મહિલા સરપંચ અને બાલિકા પંચાયત સભ્યો માટે વિશેષ જૂથ | 2.7.4.4 પરિવર્તન રેડિયો અને મંડળ દ્વારા પ્રચાર-પ્રસાર.'
-              ]}
-            ]
-          }
-        ],
-        structure: {
-          title: '1. સંગઠનાત્મક સંરચના અને કાર્ય વિસ્તારના તબક્કા',
-          orgItems: [
-            '1.1 પ્રાંત સ્તર: ન્યૂનતમ પાંચ સભ્યોની પ્રાંત ટોળી.',
-            '1.2 જિલ્લા સ્તર: દરેક જિલ્લામાં ન્યૂનતમ પાંચ સભ્યોની જિલ્લા ટોળી.'
-          ],
-          stagesTitle: 'કાર્ય વિસ્તારના તબક્કા',
-          stages: [
-            'તબક્કો - 1: મહિલા ગતિવિધિ પરિચય સત્ર (સમયગાળો: આશરે દોઢથી બે કલાક).',
-            'તબક્કો - 2: મહિલા ગતિવિધિ પરિચય વર્ગ (ન્યૂનતમ ત્રણ સત્ર).',
-            'તબક્કો - 3: પ્રશિક્ષણ વર્ગ (પરિયોજના-આધારિત નિવાસી અથવા અનિવાસી પ્રશિક્ષણ વર્ગનું આયોજન).'
-          ]
-        },
-        responsibilities: {
-          title: '2. પ્રાંત મહિલા પ્રમુખ અને સહ-પ્રમુખના દાયિત્વ (2.1 – 2.14)',
-          items: [
-            '2.1 પ્રાંત સ્તરે ટોળીની રચના અને સુદૃઢીકરણ કરવું.',
-            '2.2 માર્ગદર્શિકાનો અભ્યાસ કરી વાર્ષિક કાર્યયોજના તૈયાર કરવી.',
-            '2.3 જિલ્લા સ્તરે કાર્ય વિસ્તાર માટે દર મહિને ન્યૂનતમ ચાર દિવસ પ્રવાસ કરવો.',
-            '2.4 કાર્યક્રમો અને ગતિવિધિઓનો નિયમિત વૃત્ત તૈયાર કરવો.',
-            '2.5 માર્ગદર્શિકામાં ઉલ્લેખિત યોજનાઓ અને પરિયોજનાઓનું અમલીકરણ સુનિશ્ચિત કરવું.',
-            '2.6 નવા કાર્યકર્તાઓનું નિર્માણ અને મંડળ સંચાલન માટે પ્રેરિત કરવા.',
-            '2.7 પ્રાંત અને રાષ્ટ્રીય સ્તરે પ્રાપ્ત નિર્દેશોનું અસરકારક પાલન કરવું.',
-            '2.8 મહિલા ગતિવિધિના ઉદ્દેશ્યોની પૂર્તિ માટે સતત કાર્ય કરવું.',
-            '2.9 પ્રાંત ટોળીના દરેક સભ્યને નિર્ધારિત કાર્ય સોંપી તેમના પ્રવાસની યોજના બનાવવી.',
-            '2.10 દર મહિને ગતિવિધિની પ્રાંત ટોળીની એકદિવસીય બેઠકનું સફળતાપૂર્વક સંચાલન કરવું.',
-            '2.11 જિલ્લા સ્તરે કાર્યરત કાર્યકર્તાઓની મોટી પ્રાંત બેઠક વર્ષમાં ન્યૂનતમ બે વાર આયોજિત કરવી.',
-            '2.12 પોતાની ગતિવિધિના કાર્યકર્તાઓ અને રસ ધરાવતા બંધુ-ભગિનીઓ માટે મહત્તમ મંડળ (સાપ્તાહિક અધ્યયન કેન્દ્ર) ચલાવવા.',
-            '2.13 પોતાની ગતિવિધિનું વાર્ષિક અર્થ-સંકલ્પ પત્ર (Budget) તૈયાર કરવું તથા નિધિ સંકલનની યોજના બનાવવી.',
-            '2.14 અપેક્ષિત અખિલ ભારતીય અભ્યાસ વર્ગો અને બેઠકોમાં અનિવાર્યપણે ઉપસ્થિત રહેવું.'
-          ]
-        },
-        minAnnual: {
-          title: 'ન્યૂનતમ વાર્ષિક કાર્યો',
-          items: [
-            '1. પ્રાંત સ્તરે બે દિવસીય મહિલા ગતિવિધિ અભ્યાસ વર્ગનું આયોજન.',
-            '2. મહિલા વિષયક ન્યૂનતમ એક રાષ્ટ્રીય સંગોષ્ઠીનું આયોજન.',
-            '3. પ્રાંત ટોળીની નિયમિત માસિક બેઠક.',
-            '4. વિવિધ જિલ્લાઓમાં દર મહિને ન્યૂનતમ ચાર દિવસ પ્રવાસ.',
-            '5. પ્રાંત કેન્દ્ર પર ન્યૂનતમ એક મંડળનું સંચાલન.',
-            '6. તમામ કાર્યક્રમોનો વૃત્ત તૈયાર કરી સમયસર મોકલવો.'
-          ]
-        },
-        specialTasks: {
-          title: '3. વિશેષ કાર્યો (3.1 – 3.7)',
-          items: [
-            { code: '3.1', name: 'મહિલા વક્તા યાદી', desc: 'વિવિધ ક્ષેત્રોની મહિલા કાર્યકર્તાઓ, શિક્ષણવિદો અને નિષ્ણાતોની યાદી તૈયાર કરવી, તેમને કાર્યક્રમોમાં વક્તા તરીકે આમંત્રિત કરવા અને સતત સંપર્ક જાળવી રાખવો.' },
-            { code: '3.2', name: 'વિશિષ્ટ સંપર્ક અભિયાન', desc: 'લેખિકા, શિક્ષણવિદ્, ઉદ્યોગસાહસિક, તબીબ, અધિવક્તા, વૈજ્ઞાનિક અને અન્ય વિશિષ્ટ મહિલાઓ સાથે સંપર્ક સ્થાપિત કરી તેમને ભારતીય શિક્ષણ મંડળ અને મહિલા ગતિવિધિના કાર્યોથી પરિચિત કરાવવા.' },
-            { code: '3.3', name: 'પ્રકાશન કાર્ય', desc: 'મહિલા વિષયક પુસ્તકો, પુસ્તિકાઓ અને અધ્યયન સામગ્રીનું પ્રકાશન.' },
-            { code: '3.4', name: 'યુવા શોધ પ્રોત્સાહન', desc: 'યુવા મહિલા શોધકર્તાઓને પ્રોત્સાહિત કરવા તથા મહિલા વિષયક શોધ કાર્યોને સહયોગ પ્રદાન કરવો.' },
-            { code: '3.5', name: 'સર્વેક્ષણ અને નીતિ સહયોગ', desc: 'મહિલા વિષયક સર્વેક્ષણ અને અધ્યયન, વિશ્લેષણાત્મક અહેવાલ અને પ્રકાશન તથા શિક્ષણ અને સમાજ સંબંધિત નીતિ નિર્માણમાં રચનાત્મક સહયોગ.' },
-            { code: '3.6', name: 'અભ્યાસક્રમ વિકાસ પ્રકોષ્ઠ', desc: 'દરેક પ્રાંતમાં ત્રણથી પાંચ મહિલા શિક્ષણવિદોનું જૂથ રચવું, જે સ્થાનિક જરૂરિયાત મુજબ નવા મહિલા-કેન્દ્રિત અધ્યયન ઘટકોનો પ્રસ્તાવ રાષ્ટ્રીય ટોળીને મોકલશે.' },
-            { code: '3.7', name: 'ભારતીય મૂલ્ય-આધારિત જીવનશૈલી', desc: 'મહિલાઓમાં ભારતીય સંસ્કૃતિ, પરંપરા, નૈતિક મૂલ્યો, કર્તવ્યબોધ અને પરિવાર-કેન્દ્રિત જીવન-દૃષ્ટિ પ્રત્યે જાગૃતિ વિકસાવવી તથા યોગ, આયુર્વેદ, પ્રકૃતિ-સંરક્ષણ અને સંતુલિત જીવનશૈલીને પ્રોત્સાહિત કરવી.' }
-          ]
-        },
-        classification: {
-          title: 'પ્રાંત વર્ગીકરણ (સંગઠનાત્મક)',
-          headers: ['વર્ગીકરણ', 'વિગત'],
-          rows: [
-            ['A+', '1. પ્રાંત સ્તરે ગતિવિધિની ટોળી (ન્યૂનતમ 5 સભ્ય - પ્રમુખ, સહ-પ્રમુખ + 3)\n2. તમામ જિલ્લાઓમાં ટોળી (ન્યૂનતમ 5 સભ્ય - પ્રમુખ, સહ-પ્રમુખ + 3)\n3. પ્રાંતના દરેક જિલ્લામાં ગતિવિધિનું ન્યૂનતમ 1 મંડળ\n4. કેન્દ્ર દ્વારા નિર્ધારિત ન્યૂનતમ કાર્યક્રમોનું નિયમિત આયોજન અને ન્યૂનતમ એક વિશિષ્ટ આયોજન\n5. 100 સભ્યપદ (વાર્ષિક)'],
-            ['A', '1. પ્રાંત સ્તરે ટોળી (5 સભ્ય) | 2. 50% જિલ્લાઓમાં ટોળી | 3. 50% જિલ્લાઓમાં ન્યૂનતમ 1 મંડળ | 4. કેન્દ્ર દ્વારા નિર્ધારિત તમામ ન્યૂનતમ કાર્યક્રમોનું નિયમિત આયોજન | 5. 50 સભ્યપદ (વાર્ષિક)'],
-            ['B', '1. પ્રાંત સ્તરે ટોળી (5 સભ્ય) | 2. 25% જિલ્લાઓમાં ટોળી | 3. 25% જિલ્લાઓમાં ન્યૂનતમ 1 મંડળ | 4. કેન્દ્ર દ્વારા નિર્ધારિત તમામ ન્યૂનતમ કાર્યક્રમોનું નિયમિત આયોજન | 5. 50 સભ્યપદ (વાર્ષિક)'],
-            ['C', '1. પ્રાંત સ્તરે ટોળી (5 સભ્ય) | 2. 25% જિલ્લાઓમાં ટોળી | 3. 25% જિલ્લાઓમાં ન્યૂનતમ 1 મંડળ | 4. નિર્ધારિત ન્યૂનતમ કાર્યક્રમોમાંથી કોઈ એક કાર્યક્રમનું નિયમિત આયોજન | 5. 25 સભ્યપદ (વાર્ષિક)'],
-            ['D', '1. પ્રાંત સ્તરે ગતિવિધિના પ્રમુખ અને સહ-પ્રમુખ']
-          ]
-        },
-        evaluation: {
-          title: '3. મૂલ્યાંકન (શૈક્ષણિક)',
-          headers: ['વર્ગીકરણ', 'વિગત'],
-          rows: [
-            ['અત્યુત્તમ', 'કેન્દ્ર તરફથી અપાયેલ ન્યૂનતમ કાર્યક્રમોનું તમામ જિલ્લાઓમાં નિયમિત આયોજન અને પ્રાંત કેન્દ્રમાં ન્યૂનતમ એક વિશિષ્ટ કાર્યક્રમનું આયોજન.'],
-            ['ઉત્તમ', '50% જિલ્લાઓમાં તમામ ન્યૂનતમ કાર્યક્રમોનું આયોજન અને પ્રાંત કેન્દ્રમાં ન્યૂનતમ એક વિશિષ્ટ કાર્યક્રમનું આયોજન.'],
-            ['સાધારણ', '25% જિલ્લાઓમાં ન્યૂનતમ કાર્યક્રમોનું આયોજન.'],
-            ['અતિસાધારણ', 'પ્રાંત કેન્દ્રમાં વર્ષમાં કોઈ બે કાર્યક્રમ.']
-          ]
-        }
       }
     };
 
     function getEmblemMarkup() {
       if (appData.customLogoUrl) {
-        return `<img src="${escapeHtml(appData.customLogoUrl)}" alt="Bharatiya Shikshan Mandal Logo" class="w-full h-full object-contain rounded-full" />`;
+        return `<img src="${escapeHtml(appData.customLogoUrl)}" alt="भारतीय शिक्षण मंडल का प्रतीक चिह्न" class="w-full h-full object-contain rounded-full" />`;
       }
       return `
-        <svg viewBox="0 0 220 230" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" aria-label="Bharatiya Shikshan Mandal Emblem">
+        <svg viewBox="0 0 220 230" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" aria-label="भारतीय शिक्षण मंडल का प्रतीक">
           <defs>
             <path id="bsmTopArc" d="M 33,108 A 77,77 0 1,1 187,108" />
             <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
@@ -1823,7 +1096,7 @@
     }
 
     function t(key, vars = {}) {
-      const dict = (GUIDEBOOK[currentLang] && GUIDEBOOK[currentLang].ui) || GUIDEBOOK.hi.ui;
+      const dict = GUIDEBOOK.hi.ui;
       let str = dict[key] || GUIDEBOOK.hi.ui[key] || key;
       Object.keys(vars).forEach(k => {
         str = str.replace(`{${k}}`, vars[k]);
@@ -1832,8 +1105,7 @@
     }
 
     function getLocalizedEventField(ev, field) {
-      if (currentLang === 'hi' && ev[`${field}_hi`]) return ev[`${field}_hi`];
-      if (currentLang === 'gu' && ev[`${field}_gu`]) return ev[`${field}_gu`];
+      if (ev[`${field}_hi`]) return ev[`${field}_hi`];
       return ev[field] || '';
     }
 
@@ -1842,28 +1114,12 @@
       if (hasCustomPhoto) {
         return `<img src="${escapeHtml(member.photo)}" alt="${escapeHtml(getLocalizedEventField(member, 'name'))}" class="w-full h-full object-cover" />`;
       }
-      const placeholderText = currentLang === 'hi' ? 'तस्वीर' : currentLang === 'gu' ? 'ફોટો' : 'Photo';
+      const placeholderText = 'तस्वीर';
       return `<div class="w-full h-full flex items-center justify-center p-4 text-center"><span class="text-saffron-700 font-extrabold text-xl sm:text-2xl leading-snug">${placeholderText}</span></div>`;
     }
 
-    function setLanguage(lang) {
-      if (!GUIDEBOOK[lang]) return;
-      currentLang = lang;
-      document.documentElement.lang = lang;
-
-      ['en', 'hi', 'gu'].forEach(code => {
-        const btn = document.getElementById(`lang-btn-${code}`);
-        if (!btn) return;
-        if (code === lang) {
-          btn.classList.add('bg-white', 'text-saffron-700', 'shadow-sm');
-          btn.classList.remove('text-white', 'hover:bg-saffron-600');
-        } else {
-          btn.classList.remove('bg-white', 'text-saffron-700', 'shadow-sm');
-          btn.classList.add('text-white', 'hover:bg-saffron-600');
-        }
-      });
-
-      const dict = GUIDEBOOK[currentLang].ui;
+    function initializeHindi() {
+      const dict = GUIDEBOOK.hi.ui;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
@@ -1877,11 +1133,11 @@
     }
 
     function updateProjectsDropdowns() {
-      const gb = GUIDEBOOK[currentLang];
+      const gb = GUIDEBOOK.hi;
       const desktopEl = document.getElementById('desktop-projects-dropdown');
       const mobileEl = document.getElementById('mobile-projects-dropdown');
 
-      const allLabel = currentLang === 'hi' ? 'सभी 7 परियोजनाएँ देखें' : currentLang === 'gu' ? 'બધી 7 પરિયોજનાઓ જુઓ' : 'View All 7 Projects';
+      const allLabel = 'सभी 7 परियोजनाएँ देखें';
 
       if (desktopEl) {
         desktopEl.innerHTML = `
@@ -1953,7 +1209,7 @@
     function openJoinModal() {
       const modal = document.getElementById('join-modal');
       const body = document.getElementById('join-modal-body');
-      const gb = GUIDEBOOK[currentLang];
+      const gb = GUIDEBOOK.hi;
       if (!modal || !body) return;
 
       body.innerHTML = `
@@ -1974,27 +1230,27 @@
           </div>
 
           <form onsubmit="submitJoinNowForm(event)" class="space-y-3.5">
-            <h4 class="font-extrabold text-navy-900 text-sm sm:text-base mb-1">Karyakarta Registration</h4>
+            <h4 class="font-extrabold text-navy-900 text-sm sm:text-base mb-1">कार्यकर्ता पंजीकरण</h4>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Full Name *</label>
-              <input id="join-name" type="text" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-saffron-500 outline-none text-sm" />
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">पूरा नाम *</label>
+              <input id="join-name" type="text" required placeholder="अपना पूरा नाम दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-saffron-500 outline-none text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Email Address *</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">ईमेल पता *</label>
               <input id="join-email" type="email" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-saffron-500 outline-none text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Phone Number *</label>
-              <input id="join-phone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-saffron-500 outline-none text-sm" />
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">दूरभाष संख्या *</label>
+              <input id="join-phone" type="tel" required placeholder="+91 98••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-saffron-500 outline-none text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">Prant / Region *</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1">प्रांत / क्षेत्र *</label>
               <select id="join-region" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-saffron-500 outline-none text-sm bg-white">
-                ${appData.pranths.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.region)})</option>`).join('')}
+                ${appData.pranths.map(p => `<option value="${escapeHtml(getPrantField(p, 'name'))}">${escapeHtml(getPrantField(p, 'name'))} (${escapeHtml(getPrantField(p, 'region'))})</option>`).join('')}
               </select>
             </div>
             <button type="submit" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-2.5 rounded-xl shadow-md transition">
-              Submit Application
+              आवेदन जमा करें
             </button>
           </form>
         </div>
@@ -2190,7 +1446,7 @@
 
     // 1. HOME VIEW
     function renderHomeView() {
-      const ui = GUIDEBOOK[currentLang].ui;
+      const ui = GUIDEBOOK.hi.ui;
       const totalPrants = appData.pranths.length;
       const activeCount = appData.pranths.filter(p => p.active).length;
       const totalMandals = appData.pranths.reduce((sum, p) => sum + (Number(p.mandals) || 0), 0);
@@ -2364,11 +1620,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               ${filteredPrants.map(p => {
                 const statusLabel = p.active
-                  ? (currentLang === 'hi' ? 'सक्रिय' : currentLang === 'gu' ? 'સક્રિય' : 'Active')
-                  : (currentLang === 'hi' ? 'गठनधीन' : currentLang === 'gu' ? 'રચનાધીન' : 'Forming');
-                const pramukhLabel = currentLang === 'hi' ? 'प्रमुख' : currentLang === 'gu' ? 'પ્રમુખ' : 'Pramukh';
-                const upPramukhLabel = currentLang === 'hi' ? 'उप-प्रमुख' : currentLang === 'gu' ? 'ઉપ-પ્રમુખ' : 'Up Pramukh';
-                const mandalsLabel = currentLang === 'hi' ? 'सक्रिय मंडल' : currentLang === 'gu' ? 'સક્રિય મંડળ' : 'Active Mandals';
+                  ? ('सक्रिय')
+                  : ('गठनधीन');
+                const pramukhLabel = 'प्रमुख';
+                const upPramukhLabel = 'उप-प्रमुख';
+                const mandalsLabel = 'सक्रिय मंडल';
                 return `
                 <div class="bg-white rounded-2xl border border-orange-100 p-5 shadow-sm hover:shadow-md hover:border-saffron-300 transition flex flex-col justify-between">
                   <div>
@@ -2406,7 +1662,7 @@
 
     // 2. ABOUT VIEWS
     function renderAboutIntroView() {
-      const intro = GUIDEBOOK[currentLang].intro;
+      const intro = GUIDEBOOK.hi.intro;
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
           <div class="bg-white border border-orange-100 rounded-3xl p-6 sm:p-10 shadow-sm">
@@ -2420,7 +1676,7 @@
     }
 
     function renderAboutObjectivesView() {
-      const obj = GUIDEBOOK[currentLang].objectives;
+      const obj = GUIDEBOOK.hi.objectives;
       const cleanTitle = obj.title.replace(/^\d+\.\s*/, '');
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
@@ -2467,7 +1723,7 @@
     }
 
     function renderAboutFrameworkView() {
-      const cls = GUIDEBOOK[currentLang].classification;
+      const cls = GUIDEBOOK.hi.classification;
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
           <div class="bg-white border border-orange-100 rounded-3xl p-6 sm:p-10 shadow-sm">
@@ -2498,7 +1754,7 @@
     }
 
     function renderWorldviewOverviewView() {
-      const intro = GUIDEBOOK[currentLang].intro;
+      const intro = GUIDEBOOK.hi.intro;
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
           <div class="bg-white border border-orange-100 rounded-3xl p-6 sm:p-10 shadow-sm">
@@ -2512,11 +1768,11 @@
     }
 
     function renderWorldviewConceptsView() {
-      const gb = GUIDEBOOK[currentLang];
+      const gb = GUIDEBOOK.hi;
       const projectsToShow = selectedProjectCode
         ? gb.projects.filter(p => p.code === selectedProjectCode)
         : gb.projects;
-      const allLabel = currentLang === 'hi' ? 'सभी परियोजनाएँ देखें' : currentLang === 'gu' ? 'બધી પરિયોજનાઓ જુઓ' : 'View All Projects';
+      const allLabel = 'सभी परियोजनाएँ देखें';
       const cleanPageTitle = (selectedProjectCode && projectsToShow[0] ? projectsToShow[0].title : gb.projectsTitle)
         .replace(/^\d+\.\s*/, '')
         .replace(/\s*\([\d.\s–-]+\)\s*$/, '');
@@ -2562,11 +1818,11 @@
     }
 
     function renderWorldviewEvaluationView() {
-      const ev = GUIDEBOOK[currentLang].evaluation;
+      const ev = GUIDEBOOK.hi.evaluation;
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
           <div class="bg-white border border-orange-100 rounded-3xl p-6 sm:p-10 shadow-sm">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-6 pb-4 border-b border-orange-100">${escapeHtml(ev.title)}</h1>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-6 pb-4 border-b border-orange-100">${escapeHtml(getLocalizedEventField(ev, 'title'))}</h1>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-sm sm:text-base">
                 <thead>
@@ -2591,7 +1847,7 @@
     }
 
     function renderOrgStructureView() {
-      const st = GUIDEBOOK[currentLang].structure;
+      const st = GUIDEBOOK.hi.structure;
       const cleanTitle = st.title.replace(/^\d+\.\s*/, '');
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
@@ -2620,7 +1876,7 @@
     }
 
     function renderOrgResponsibilitiesView() {
-      const resp = GUIDEBOOK[currentLang].responsibilities;
+      const resp = GUIDEBOOK.hi.responsibilities;
       const cleanTitle = resp.title.replace(/^\d+\.\s*/, '').replace(/\s*\([\d.\s–-]+\)\s*$/, '');
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
@@ -2699,11 +1955,7 @@
     function renderOthersPlaceholderView(i18nKey) {
       const title = t(i18nKey);
       const eyebrow = t('nav_others');
-      const comingSoon = currentLang === 'hi'
-        ? 'इस अनुभाग की सामग्री शीघ्र ही अद्यतन की जाएगी।'
-        : currentLang === 'gu'
-        ? 'આ વિભાગની સામગ્રી ટૂંક સમયમાં અપડેટ કરવામાં આવશે.'
-        : 'Content for this section will be updated soon.';
+      const comingSoon = 'इस अनुभाग की सामग्री शीघ्र ही अद्यतन की जाएगी।';
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
           <div class="bg-white border border-orange-100 rounded-3xl p-6 sm:p-10 shadow-sm">
@@ -2722,7 +1974,7 @@
         category: 'शिक्षा',
         date: '25 जून 2026',
         title: 'भारतीय शिक्षण मंडल की अखिल भारतीय बैठक सम्पन्न',
-        excerpt: 'भारतीय शिक्षण मंडल की अखिल भारतीय बैठक दिनांक 25 जून 2026 को बेंगलुरु स्थित Art of Living International Center ...'
+        excerpt: 'भारतीय शिक्षण मंडल की अखिल भारतीय बैठक दिनांक 25 जून 2026 को बेंगलुरु स्थित आर्ट ऑफ लिविंग अंतरराष्ट्रीय केंद्र ...'
       },
       {
         category: 'शिक्षा',
@@ -2816,7 +2068,7 @@
     }
 
     function renderOrgSpecialView() {
-      const sp = GUIDEBOOK[currentLang].specialTasks;
+      const sp = GUIDEBOOK.hi.specialTasks;
       const cleanTitle = sp.title.replace(/^\d+\.\s*/, '').replace(/\s*\([\d.\s–-]+\)\s*$/, '');
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
@@ -2863,7 +2115,7 @@
     }
 
     function renderOrgMinAnnualView() {
-      const ma = GUIDEBOOK[currentLang].minAnnual;
+      const ma = GUIDEBOOK.hi.minAnnual;
       return `
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
           <div class="bg-white border border-orange-100 rounded-3xl p-6 sm:p-10 shadow-sm">
@@ -2974,11 +2226,11 @@
         <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-up">
           <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-saffron-600">Karyakarta Directory</span>
-              <h1 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mt-1">Members Directory</h1>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-saffron-600">कार्यकर्ता निर्देशिका</span>
+              <h1 class="text-2xl sm:text-4xl font-extrabold text-navy-900 mt-1">सदस्य निर्देशिका</h1>
             </div>
             <button onclick="openJoinModal()" class="bg-saffron-600 hover:bg-saffron-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
-              + Join Us
+              + हमसे जुड़ें
             </button>
           </div>
           <div class="bg-white border border-orange-100 rounded-3xl overflow-hidden shadow-sm">
@@ -2986,16 +2238,16 @@
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr class="bg-orange-50 text-navy-900 border-b border-orange-100">
-                    <th class="py-3.5 px-4 font-bold">Name</th>
-                    <th class="py-3.5 px-4 font-bold">Role / Responsibility</th>
-                    <th class="py-3.5 px-4 font-bold">Prant</th>
-                    <th class="py-3.5 px-4 font-bold">Email</th>
+                    <th class="py-3.5 px-4 font-bold">नाम</th>
+                    <th class="py-3.5 px-4 font-bold">भूमिका / दायित्व</th>
+                    <th class="py-3.5 px-4 font-bold">प्रांत</th>
+                    <th class="py-3.5 px-4 font-bold">ईमेल</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                   ${appData.members.map(m => `
                     <tr class="hover:bg-orange-50/30">
-                      <td class="py-3.5 px-4 font-bold text-navy-900">${escapeHtml(m.name)}</td>
+                      <td class="py-3.5 px-4 font-bold text-navy-900">${escapeHtml(getLocalizedEventField(m, 'name'))}</td>
                       <td class="py-3.5 px-4 text-gray-700">${escapeHtml(m.role)}</td>
                       <td class="py-3.5 px-4"><span class="text-xs font-bold text-saffron-700 bg-orange-50 px-2.5 py-0.5 rounded-full">${escapeHtml(m.prant)}</span></td>
                       <td class="py-3.5 px-4 text-gray-600">${escapeHtml(m.email)}</td>
@@ -3013,24 +2265,24 @@
     function renderAdminDashboardView() {
       const unreadCount = appData.joinRequests.filter(r => !r.read).length;
       const tabs = [
-        { id: 'joinRequests', label: `Join Requests (${unreadCount} new)` },
-        { id: 'pranths', label: 'Prants & Reach' },
-        { id: 'committee', label: 'Executive Committee' },
-        { id: 'futureEvents', label: 'Future Events' },
-        { id: 'pastEvents', label: 'Past Events' },
-        { id: 'gallery', label: 'Gallery' },
-        { id: 'members', label: 'Members' }
+        { id: 'joinRequests', label: `सदस्यता आवेदन (${unreadCount} नए)` },
+        { id: 'pranths', label: 'प्रांत एवं विस्तार' },
+        { id: 'committee', label: 'कार्यकारिणी समिति' },
+        { id: 'futureEvents', label: 'आगामी कार्यक्रम' },
+        { id: 'pastEvents', label: 'विगत कार्यक्रम' },
+        { id: 'gallery', label: 'चित्र दीर्घा' },
+        { id: 'members', label: 'सदस्य' }
       ];
 
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-up">
           <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-saffron-400">Authenticated: vc@baou.edu.in</span>
-              <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Mahila Gatividhi Admin CMS</h1>
+              <span class="text-xs font-bold uppercase tracking-wider text-saffron-400">प्रमाणित: vc@baou.edu.in</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">महिला गतिविधि प्रशासनिक प्रबंधन प्रणाली</h1>
             </div>
             <button onclick="logoutAdmin()" class="self-start sm:self-auto bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
-              Logout
+              लॉगआउट
             </button>
           </div>
 
@@ -3052,19 +2304,19 @@
     function renderAdminTabContent() {
       if (activeAdminTab === 'joinRequests') {
         return `
-          <h2 class="text-xl font-extrabold text-navy-900 mb-4">Join Us Submissions</h2>
-          ${appData.joinRequests.length === 0 ? '<p class="text-sm text-gray-500">No join requests yet.</p>' : `
+          <h2 class="text-xl font-extrabold text-navy-900 mb-4">सदस्यता आवेदन</h2>
+          ${appData.joinRequests.length === 0 ? '<p class="text-sm text-gray-500">अभी कोई सदस्यता आवेदन नहीं है।</p>' : `
             <div class="space-y-3">
               ${appData.joinRequests.map((req, idx) => `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl border ${req.read ? 'bg-gray-50 border-gray-200' : 'bg-orange-50/70 border-orange-300'}">
                   <div class="text-sm">
                     <div class="font-extrabold text-navy-900">${escapeHtml(req.name)} <span class="text-xs font-semibold text-saffron-700 ml-2">[${escapeHtml(req.region)}]</span></div>
-                    <div class="text-gray-600 text-xs mt-1">Email: ${escapeHtml(req.email)} • Phone: ${escapeHtml(req.phone)} • Date: ${escapeHtml(req.submittedAt)}</div>
+                    <div class="text-gray-600 text-xs mt-1">ईमेल: ${escapeHtml(req.email)} • दूरभाष: ${escapeHtml(req.phone)} • दिनांक: ${escapeHtml(req.submittedAt)}</div>
                   </div>
                   <div>
                     ${req.read
-                      ? '<span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">Read</span>'
-                      : `<button onclick="markJoinRequestAsRead(${idx})" class="bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Mark as Read</button>`
+                      ? '<span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">पढ़ा गया</span>'
+                      : `<button onclick="markJoinRequestAsRead(${idx})" class="bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">पढ़ा हुआ चिह्नित करें</button>`
                     }
                   </div>
                 </div>
@@ -3078,12 +2330,12 @@
         return `
           <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
-              <h2 class="text-xl font-extrabold text-navy-900">Prants & Reach Management</h2>
-              <p class="text-xs text-gray-500">Edit Region, Prant Name, Pramukh, Up Pramukh, Active Status, Mandals, or reorder cards using ↑ / ↓.</p>
+              <h2 class="text-xl font-extrabold text-navy-900">प्रांत एवं विस्तार प्रबंधन</h2>
+              <p class="text-xs text-gray-500">क्षेत्र, प्रांत का नाम, प्रमुख, उप-प्रमुख, सक्रिय स्थिति एवं मंडल संपादित करें या ↑ / ↓ से क्रम बदलें।</p>
             </div>
             <div class="flex gap-2">
-              <button onclick="sortPrantsAlphabetically()" class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs font-bold px-3.5 py-2 rounded-xl">Sort A–Z</button>
-              <button onclick="openAddPrantModal()" class="bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">+ Add Prant</button>
+              <button onclick="sortPrantsAlphabetically()" class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs font-bold px-3.5 py-2 rounded-xl">वर्णानुक्रम में क्रमबद्ध करें</button>
+              <button onclick="openAddPrantModal()" class="bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">+ प्रांत जोड़ें</button>
             </div>
           </div>
           <div class="space-y-2.5">
@@ -3091,15 +2343,15 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border border-gray-200 bg-white hover:border-orange-300">
                 <div class="min-w-0 flex-1 text-xs sm:text-sm truncate">
                   <span class="inline-block bg-gray-100 text-gray-700 font-bold px-2 py-0.5 rounded mr-1.5">#${idx + 1}</span>
-                  <span class="font-bold text-saffron-700">[${escapeHtml(p.region)}]</span>
-                  <span class="font-extrabold text-navy-900 ml-1">${escapeHtml(p.name)}</span>
-                  <span class="text-gray-600"> • Pramukh: <strong class="text-gray-800">${escapeHtml(p.pramukh)}</strong> • Up Pramukh: <strong class="text-gray-800">${escapeHtml(p.upPramukh || '—')}</strong> • Mandals: <strong class="text-gray-800">${Number(p.mandals) || 0}</strong></span>
+                  <span class="font-bold text-saffron-700">[${escapeHtml(getPrantField(p, 'region'))}]</span>
+                  <span class="font-extrabold text-navy-900 ml-1">${escapeHtml(getPrantField(p, 'name'))}</span>
+                  <span class="text-gray-600"> • प्रमुख: <strong class="text-gray-800">${escapeHtml(getPrantField(p, 'pramukh'))}</strong> • उप-प्रमुख: <strong class="text-gray-800">${escapeHtml(getPrantField(p, 'upPramukh') || '—')}</strong> • मंडल: <strong class="text-gray-800">${Number(p.mandals) || 0}</strong></span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button onclick="movePranth(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs font-bold disabled:opacity-30 hover:bg-gray-50" title="Move Up">↑</button>
-                  <button onclick="movePranth(${idx}, 1)" ${idx === appData.pranths.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs font-bold disabled:opacity-30 hover:bg-gray-50" title="Move Down">↓</button>
-                  <button onclick="openEditPrantModal(${idx})" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Edit</button>
-                  <button onclick="deletePranth(${idx})" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Delete</button>
+                  <button onclick="movePranth(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs font-bold disabled:opacity-30 hover:bg-gray-50" title="ऊपर ले जाएँ">↑</button>
+                  <button onclick="movePranth(${idx}, 1)" ${idx === appData.pranths.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs font-bold disabled:opacity-30 hover:bg-gray-50" title="नीचे ले जाएँ">↓</button>
+                  <button onclick="openEditPrantModal(${idx})" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">संपादित करें</button>
+                  <button onclick="deletePranth(${idx})" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">हटाएँ</button>
                 </div>
               </div>
             `).join('')}
@@ -3110,8 +2362,8 @@
       if (activeAdminTab === 'committee') {
         return `
           <div class="flex items-center justify-between mb-6">
-            <h2 class="text-xl font-extrabold text-navy-900">Executive Committee</h2>
-            <button onclick="openCommitteeEditModal(-1)" class="bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold px-4 py-2 rounded-xl">+ Add Member</button>
+            <h2 class="text-xl font-extrabold text-navy-900">कार्यकारिणी समिति</h2>
+            <button onclick="openCommitteeEditModal(-1)" class="bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-bold px-4 py-2 rounded-xl">+ सदस्य जोड़ें</button>
           </div>
           <div class="space-y-3">
             ${appData.committee.map((m, idx) => `
@@ -3119,13 +2371,13 @@
                 <div class="flex items-center gap-3">
                   <img src="${escapeHtml(m.photo)}" class="w-12 h-12 rounded-xl object-cover bg-orange-50" />
                   <div>
-                    <div class="font-extrabold text-navy-900 text-sm">${escapeHtml(m.name)}</div>
-                    <div class="text-xs text-gray-600">${escapeHtml(m.designation)} • ${escapeHtml(m.region)}</div>
+                    <div class="font-extrabold text-navy-900 text-sm">${escapeHtml(getLocalizedEventField(m, 'name'))}</div>
+                    <div class="text-xs text-gray-600">${escapeHtml(getLocalizedEventField(m, 'designation'))} • ${escapeHtml(getLocalizedEventField(m, 'region'))}</div>
                   </div>
                 </div>
                 <div class="flex gap-2">
-                  <button onclick="openCommitteeEditModal(${idx})" class="bg-navy-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Edit</button>
-                  <button onclick="deleteCommitteeMember(${idx})" class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Delete</button>
+                  <button onclick="openCommitteeEditModal(${idx})" class="bg-navy-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg">संपादित करें</button>
+                  <button onclick="deleteCommitteeMember(${idx})" class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">हटाएँ</button>
                 </div>
               </div>
             `).join('')}
@@ -3135,19 +2387,19 @@
 
       if (activeAdminTab === 'futureEvents') {
         return `
-          <h2 class="text-xl font-extrabold text-navy-900 mb-4">Add Future Event & Notice</h2>
+          <h2 class="text-xl font-extrabold text-navy-900 mb-4">आगामी कार्यक्रम एवं सूचना जोड़ें</h2>
           <form onsubmit="addFutureEvent(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-            <input id="fe-title" required placeholder="Event Title" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <input id="fe-title" required placeholder="कार्यक्रम का शीर्षक" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
             <input id="fe-date" type="date" required class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <input id="fe-venue" required placeholder="Venue" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <input id="fe-notice" required placeholder="Notification Message" class="sm:col-span-2 px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <button type="submit" class="bg-saffron-600 text-white font-bold text-sm rounded-xl py-2">Publish Event</button>
+            <input id="fe-venue" required placeholder="आयोजन स्थल" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <input id="fe-notice" required placeholder="सूचना संदेश" class="sm:col-span-2 px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <button type="submit" class="bg-saffron-600 text-white font-bold text-sm rounded-xl py-2">कार्यक्रम प्रकाशित करें</button>
           </form>
           <div class="space-y-2.5">
             ${appData.futureEvents.map((ev, idx) => `
               <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-gray-200 text-sm">
-                <div><strong>${escapeHtml(ev.title)}</strong> (${escapeHtml(ev.date)}) — ${escapeHtml(ev.venue)}</div>
-                <button onclick="deleteFutureEvent(${idx})" class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Delete</button>
+                <div><strong>${escapeHtml(getLocalizedEventField(ev, 'title'))}</strong> (${escapeHtml(ev.date)}) — ${escapeHtml(getLocalizedEventField(ev, 'venue'))}</div>
+                <button onclick="deleteFutureEvent(${idx})" class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">हटाएँ</button>
               </div>
             `).join('')}
           </div>
@@ -3156,20 +2408,20 @@
 
       if (activeAdminTab === 'pastEvents') {
         return `
-          <h2 class="text-xl font-extrabold text-navy-900 mb-4">Add Past Event (with Google Drive Link)</h2>
+          <h2 class="text-xl font-extrabold text-navy-900 mb-4">विगत कार्यक्रम जोड़ें (गूगल ड्राइव लिंक सहित)</h2>
           <form onsubmit="addPastEvent(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-            <input id="pe-title" required placeholder="Event Name" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <input id="pe-title" required placeholder="कार्यक्रम का नाम" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
             <input id="pe-date" type="date" required class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <input id="pe-loc" required placeholder="Location / Prant" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <input id="pe-drive" type="url" required placeholder="Google Drive Folder Link" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <input id="pe-desc" required placeholder="Brief Summary" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <button type="submit" class="bg-saffron-600 text-white font-bold text-sm rounded-xl py-2">Add Past Event</button>
+            <input id="pe-loc" required placeholder="स्थान / प्रांत" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <input id="pe-drive" type="url" required placeholder="गूगल ड्राइव फ़ोल्डर लिंक" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <input id="pe-desc" required placeholder="संक्षिप्त विवरण" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <button type="submit" class="bg-saffron-600 text-white font-bold text-sm rounded-xl py-2">विगत कार्यक्रम जोड़ें</button>
           </form>
           <div class="space-y-2.5">
             ${appData.pastEvents.map((ev, idx) => `
               <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-gray-200 text-sm">
-                <div><strong>${escapeHtml(ev.title)}</strong> (${escapeHtml(ev.date)})</div>
-                <button onclick="deletePastEvent(${idx})" class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Delete</button>
+                <div><strong>${escapeHtml(getLocalizedEventField(ev, 'title'))}</strong> (${escapeHtml(ev.date)})</div>
+                <button onclick="deletePastEvent(${idx})" class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">हटाएँ</button>
               </div>
             `).join('')}
           </div>
@@ -3178,20 +2430,20 @@
 
       if (activeAdminTab === 'gallery') {
         return `
-          <h2 class="text-xl font-extrabold text-navy-900 mb-4">Add Gallery Photo</h2>
+          <h2 class="text-xl font-extrabold text-navy-900 mb-4">चित्र दीर्घा में चित्र जोड़ें</h2>
           <form onsubmit="addGalleryPhoto(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-            <input id="gal-title" required placeholder="Photo Title" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <input id="gal-url" type="url" required placeholder="Image URL" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <input id="gal-caption" required placeholder="Caption" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-            <button type="submit" class="bg-saffron-600 text-white font-bold text-sm rounded-xl py-2">Add Photo</button>
+            <input id="gal-title" required placeholder="चित्र का शीर्षक" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <input id="gal-url" type="url" required placeholder="चित्र का यूआरएल" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <input id="gal-caption" required placeholder="चित्र विवरण" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <button type="submit" class="bg-saffron-600 text-white font-bold text-sm rounded-xl py-2">चित्र जोड़ें</button>
           </form>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             ${appData.gallery.map((g, idx) => `
               <div class="border border-gray-200 rounded-2xl p-3">
                 <img src="${escapeHtml(g.url)}" class="w-full h-32 object-cover rounded-xl mb-2" />
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold truncate">${escapeHtml(g.title)}</span>
-                  <button onclick="deleteGalleryPhoto(${idx})" class="text-red-600 text-xs font-bold">Delete</button>
+                  <span class="text-xs font-bold truncate">${escapeHtml(getLocalizedEventField(g, 'title'))}</span>
+                  <button onclick="deleteGalleryPhoto(${idx})" class="text-red-600 text-xs font-bold">हटाएँ</button>
                 </div>
               </div>
             `).join('')}
@@ -3200,19 +2452,19 @@
       }
 
       return `
-        <h2 class="text-xl font-extrabold text-navy-900 mb-4">Members Directory Management</h2>
+        <h2 class="text-xl font-extrabold text-navy-900 mb-4">सदस्य निर्देशिका प्रबंधन</h2>
         <form onsubmit="addDirectoryMember(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-6">
-          <input id="mem-name" required placeholder="Member Name" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-          <input id="mem-role" required placeholder="Designation / Role" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-          <input id="mem-prant" required placeholder="Prant" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-          <input id="mem-email" type="email" required placeholder="Email" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
-          <button type="submit" class="sm:col-span-4 bg-saffron-600 text-white font-bold text-sm rounded-xl py-2">Add Member</button>
+          <input id="mem-name" required placeholder="सदस्य का नाम" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+          <input id="mem-role" required placeholder="पद / भूमिका" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+          <input id="mem-prant" required placeholder="प्रांत" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+          <input id="mem-email" type="email" required placeholder="ईमेल" class="px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+          <button type="submit" class="sm:col-span-4 bg-saffron-600 text-white font-bold text-sm rounded-xl py-2">सदस्य जोड़ें</button>
         </form>
         <div class="space-y-2">
           ${appData.members.map((m, idx) => `
             <div class="flex items-center justify-between p-3 rounded-xl border border-gray-200 text-sm">
-              <div><strong>${escapeHtml(m.name)}</strong> — ${escapeHtml(m.role)} (${escapeHtml(m.prant)})</div>
-              <button onclick="deleteDirectoryMember(${idx})" class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-lg">Delete</button>
+              <div><strong>${escapeHtml(getLocalizedEventField(m, 'name'))}</strong> — ${escapeHtml(m.role)} (${escapeHtml(m.prant)})</div>
+              <button onclick="deleteDirectoryMember(${idx})" class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-lg">हटाएँ</button>
             </div>
           `).join('')}
         </div>
@@ -3237,11 +2489,11 @@
       appData.pranths[targetIdx] = temp;
       saveAppState();
       renderCurrentView();
-      showToast(t('toast_prant_moved', { name: temp.name, pos: targetIdx + 1 }));
+      showToast(t('toast_prant_moved', { name: getPrantField(temp, 'name'), pos: targetIdx + 1 }));
     }
 
     function sortPrantsAlphabetically() {
-      appData.pranths.sort((a, b) => a.name.localeCompare(b.name));
+      appData.pranths.sort((a, b) => getPrantField(a, 'name').localeCompare(getPrantField(b, 'name'), 'hi'));
       saveAppState();
       renderCurrentView();
       showToast(t('toast_prant_sorted'));
@@ -3261,39 +2513,39 @@
     function openEditPrantModal(idx) {
       const isNew = idx < 0;
       const p = isNew ? { region: '', name: '', pramukh: '', upPramukh: '', active: true, mandals: 10 } : appData.pranths[idx];
-      document.getElementById('admin-edit-modal-title').textContent = isNew ? 'Add New Prant Card' : `Edit ${p.name}`;
+      document.getElementById('admin-edit-modal-title').textContent = isNew ? 'नया प्रांत विवरण जोड़ें' : `संपादित करें: ${getPrantField(p, 'name')}`;
       document.getElementById('admin-edit-modal-body').innerHTML = `
         <form onsubmit="savePranthCard(event, ${idx})" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">1. Region / Kshetra</label>
-            <input id="edit-pr-region" required value="${escapeHtml(p.region)}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">1. क्षेत्र</label>
+            <input id="edit-pr-region" required value="${escapeHtml(getPrantField(p, 'region'))}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">2. Prant Name</label>
-            <input id="edit-pr-name" required value="${escapeHtml(p.name)}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">2. प्रांत का नाम</label>
+            <input id="edit-pr-name" required value="${escapeHtml(getPrantField(p, 'name'))}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">3. Pramukh Name</label>
-            <input id="edit-pr-pramukh" required value="${escapeHtml(p.pramukh)}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">3. प्रमुख का नाम</label>
+            <input id="edit-pr-pramukh" required value="${escapeHtml(getPrantField(p, 'pramukh'))}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">4. Up Pramukh Name</label>
-            <input id="edit-pr-uppramukh" value="${escapeHtml(p.upPramukh || '')}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">4. उप-प्रमुख का नाम</label>
+            <input id="edit-pr-uppramukh" value="${escapeHtml(getPrantField(p, 'upPramukh') || '')}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">5. Status</label>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">5. स्थिति</label>
               <select id="edit-pr-active" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm bg-white">
-                <option value="true" ${p.active ? 'selected' : ''}>Active</option>
-                <option value="false" ${!p.active ? 'selected' : ''}>Forming</option>
+                <option value="true" ${p.active ? 'selected' : ''}>सक्रिय</option>
+                <option value="false" ${!p.active ? 'selected' : ''}>गठनाधीन</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">6. Active Mandals</label>
+              <label class="block text-xs font-bold uppercase text-gray-700 mb-1">6. सक्रिय मंडल</label>
               <input id="edit-pr-mandals" type="number" min="0" required value="${Number(p.mandals) || 0}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
             </div>
           </div>
-          <button type="submit" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-2.5 rounded-xl">Save Prant Card</button>
+          <button type="submit" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-2.5 rounded-xl">प्रांत विवरण सहेजें</button>
         </form>
       `;
       document.getElementById('admin-edit-modal').classList.remove('hidden');
@@ -3321,27 +2573,27 @@
 
     function openCommitteeEditModal(idx) {
       const isNew = idx < 0;
-      const m = isNew ? { name: '', designation: '', region: '', photo: 'https://placehold.co/300x300/fff7ed/c84b06?text=Member' } : appData.committee[idx];
-      document.getElementById('admin-edit-modal-title').textContent = isNew ? 'Add Executive Committee Member' : `Edit ${m.name}`;
+      const m = isNew ? { name: '', designation: '', region: '', photo: 'https://placehold.co/300x300/fff7ed/c84b06?text=%E0%A4%B8%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%AF' } : appData.committee[idx];
+      document.getElementById('admin-edit-modal-title').textContent = isNew ? 'कार्यकारिणी समिति सदस्य जोड़ें' : `संपादित करें: ${getLocalizedEventField(m, 'name')}`;
       document.getElementById('admin-edit-modal-body').innerHTML = `
         <form onsubmit="saveCommitteeMember(event, ${idx})" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Full Name</label>
-            <input id="edit-ec-name" required value="${escapeHtml(m.name)}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">पूरा नाम</label>
+            <input id="edit-ec-name" required value="${escapeHtml(getLocalizedEventField(m, 'name'))}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Designation</label>
-            <input id="edit-ec-desig" required value="${escapeHtml(m.designation)}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">पद</label>
+            <input id="edit-ec-desig" required value="${escapeHtml(getLocalizedEventField(m, 'designation'))}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Prant / Region</label>
-            <input id="edit-ec-region" required value="${escapeHtml(m.region)}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">प्रांत / क्षेत्र</label>
+            <input id="edit-ec-region" required value="${escapeHtml(getLocalizedEventField(m, 'region'))}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Photo URL</label>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">चित्र का यूआरएल</label>
             <input id="edit-ec-photo" required value="${escapeHtml(m.photo)}" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm" />
           </div>
-          <button type="submit" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-2.5 rounded-xl">Save Member</button>
+          <button type="submit" class="w-full bg-saffron-600 hover:bg-saffron-700 text-white font-bold py-2.5 rounded-xl">सदस्य विवरण सहेजें</button>
         </form>
       `;
       document.getElementById('admin-edit-modal').classList.remove('hidden');
@@ -3471,7 +2723,7 @@
       saveAppState();
       updateLiveNoticeBar();
       renderCurrentView();
-      showToast('Future event published.');
+      showToast(t('toast_fe_added'));
     }
 
     function addPastEvent(e) {
@@ -3486,7 +2738,7 @@
       });
       saveAppState();
       renderCurrentView();
-      showToast('Past event added.');
+      showToast(t('toast_pe_added'));
     }
 
     function addGalleryPhoto(e) {
@@ -3500,7 +2752,7 @@
       });
       saveAppState();
       renderCurrentView();
-      showToast('Photo added to gallery.');
+      showToast(t('toast_gal_added'));
     }
 
     function addDirectoryMember(e) {
@@ -3514,14 +2766,14 @@
       });
       saveAppState();
       renderCurrentView();
-      showToast('Member added to directory.');
+      showToast(t('toast_mem_added'));
     }
 
     function deleteCommitteeMember(idx) {
       appData.committee.splice(idx, 1);
       saveAppState();
       renderCurrentView();
-      showToast('Committee member deleted.');
+      showToast(t('toast_ec_deleted'));
     }
 
     function deleteFutureEvent(idx) {
@@ -3529,14 +2781,14 @@
       saveAppState();
       updateLiveNoticeBar();
       renderCurrentView();
-      showToast('Future event deleted.');
+      showToast(t('toast_fe_deleted'));
     }
 
     function deletePastEvent(idx) {
       appData.pastEvents.splice(idx, 1);
       saveAppState();
       renderCurrentView();
-      showToast('Past event deleted.');
+      showToast(t('toast_pe_deleted'));
     }
 
     function deleteGalleryPhoto(idx) {
@@ -3550,13 +2802,13 @@
       appData.members.splice(idx, 1);
       saveAppState();
       renderCurrentView();
-      showToast('Member removed from directory.');
+      showToast(t('toast_mem_deleted'));
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       renderHeaderLogo();
       updateAuthUI();
-      setLanguage('hi');
+      initializeHindi();
       if (window.lucide) lucide.createIcons();
     });
   </script>
